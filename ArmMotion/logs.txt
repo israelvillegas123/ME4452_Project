@@ -1,7 +1,7 @@
 
 ---------------------------------------------------------------------
 Camera calibration
-On Thursday 05. November 2026, 14:08:34
+On Tuesday 01. December 2026, 13:14:10
 Calibration directory: C:\Users\fifty\Documents\ArmMotion\calibration
 ---------------------------------------------------------------------
 
@@ -18,17 +18,254 @@ cam01_ext.jpg: Corners not found: please label them by hand.
 Camera cam02_ext.jpg:
 cam02_ext.jpg: Corners not found: please label them by hand.
 
---> Residual (RMS) calibration errors for each camera are respectively [27.116, 2.964] px, 
-which corresponds to [5.795, 4.037] mm.
+--> Residual (RMS) calibration errors for each camera are respectively [12.072, 3.448] px, 
+which corresponds to [4.411, 3.825] mm.
 
 Calibration file is stored at C:\Users\fifty\Documents\ArmMotion\calibration\Calib_board.toml.
 
-Calibration took 144.14 seconds.
+Calibration took 246.77 seconds.
 
 
 ---------------------------------------------------------------------
 Pose estimation for , for all frames.
-On Thursday 05. November 2026, 14:10:59
+On Tuesday 01. December 2026, 13:18:18
+Project directory: .
+---------------------------------------------------------------------
+
+Estimating pose...
+
+Using model HALPE_26 for Body_with_feet pose estimation in balanced mode.
+Overwriting previous pose estimation. Set overwrite_pose to false in Config.toml if you want to keep the previous results.
+Persons detection is run every 4 frames (pose estimation is run for every frame). Tracking is done with sports2d: match_by keypoints, predict_displacement False. Detections are dropped if their average keypoint likelihood is below 0.5.
+No valid CUDA, ROCM, or MPS installation found: using OpenVINO backend with CPU. Does not work on macOS for RTMO models.
+Cannot run pose estimation in parallel with display_detection=true. Set it to false for faster pose estimation.
+Tracking is performed with sports2d.
+
+Found 2 video files in videos.
+Using cpu device with openvino backend.
+--> Output video saved to C:\Users\fifty\Documents\ArmMotion\pose\cam01_pose.mp4.
+--> Output video saved to C:\Users\fifty\Documents\ArmMotion\pose\cam02_pose.mp4.
+
+Pose estimation took 00h02m04s.
+
+
+---------------------------------------------------------------------
+Camera synchronization for , for all frames.
+On Tuesday 01. December 2026, 13:20:25
+Project directory: .
+---------------------------------------------------------------------
+
+Synchronizing...
+Selected keypoints: ['RWrist', 'RElbow', 'RShoulder']
+--> Camera #0: selected person #0 at time 0.00 ± 2.00 s
+--> Camera #1: selected person #0 at time 0.00 ± 2.00 s
+
+Keypoints used to compute the best synchronization offset: ['RWrist', 'RElbow', 'RShoulder'].
+These keypoints are filtered with a Butterworth filter (cut-off frequency: 6 Hz, order: 4).
+They are removed when their likelihood is below 0.4.
+
+
+--> Camera cam02 and cam01: 1 frames offset (1 on the selected section), correlation 0.89.
+Synchronization plots saved in C:\Users\fifty\Documents\ArmMotion\pose-sync.
+Synchronized json files saved in C:\Users\fifty\Documents\ArmMotion\pose-sync.
+
+Synchronization took 00h00m43s.
+
+
+---------------------------------------------------------------------
+Associating persons for , for all frames.
+On Tuesday 01. December 2026, 13:21:08
+Project directory: .
+---------------------------------------------------------------------
+
+
+Single-person analysis selected.
+
+--> Mean reprojection error for Neck point on all frames is 25.0 px, which roughly corresponds to 9.1 mm. 
+--> In average, 0.27 cameras had to be excluded to reach the demanded 20 px error threshold after excluding points with likelihood below 0.3.
+
+Tracked json files are stored in C:\Users\fifty\Documents\ArmMotion\pose-associated.
+
+Associating persons took 00h00m20s.
+
+
+---------------------------------------------------------------------
+Triangulation of 2D points for , for all frames.
+On Tuesday 01. December 2026, 13:21:28
+Project directory: .
+---------------------------------------------------------------------
+
+Triangulating in single-person mode.
+
+Mean reprojection error for Hip is nan px (~ nan m), reached with 0.26 excluded cameras. 
+  Frames 54 to 852 were not interpolated.
+Mean reprojection error for RHip is nan px (~ nan m), reached with 0.26 excluded cameras. 
+  Frames 54 to 852 were not interpolated.
+Mean reprojection error for RKnee is nan px (~ nan m), reached with 0.26 excluded cameras. 
+  Frames 54 to 852 were not interpolated.
+Mean reprojection error for RAnkle is nan px (~ nan m), reached with 1.94 excluded cameras. 
+  Frames 54 to 852 were not interpolated.
+Mean reprojection error for RBigToe is nan px (~ nan m), reached with 2.0 excluded cameras. 
+  Frames 54 to 852 were not interpolated.
+Mean reprojection error for RSmallToe is nan px (~ nan m), reached with 2.0 excluded cameras. 
+  Frames 54 to 852 were not interpolated.
+Mean reprojection error for RHeel is nan px (~ nan m), reached with 2.0 excluded cameras. 
+  Frames 54 to 852 were not interpolated.
+Mean reprojection error for LHip is nan px (~ nan m), reached with 0.26 excluded cameras. 
+  Frames 54 to 852 were not interpolated.
+Mean reprojection error for LKnee is nan px (~ nan m), reached with 0.26 excluded cameras. 
+  Frames 54 to 852 were not interpolated.
+Mean reprojection error for LAnkle is nan px (~ nan m), reached with 1.94 excluded cameras. 
+  Frames 54 to 852 were not interpolated.
+Mean reprojection error for LBigToe is nan px (~ nan m), reached with 2.0 excluded cameras. 
+  Frames 54 to 852 were not interpolated.
+Mean reprojection error for LSmallToe is nan px (~ nan m), reached with 2.0 excluded cameras. 
+  Frames 54 to 852 were not interpolated.
+Mean reprojection error for LHeel is nan px (~ nan m), reached with 2.0 excluded cameras. 
+  Frames 54 to 852 were not interpolated.
+Mean reprojection error for Neck is 13.1 px (~ 0.005 m), reached with 0.26 excluded cameras. 
+  Frames 54 to 165, 167 to 232, 246 to 498, 500 to 556, 558 to 612, 614 to 653, 666 to 701, 719 to 748, 759 to 852 were not interpolated.
+Mean reprojection error for Head is nan px (~ nan m), reached with 0.26 excluded cameras. 
+  Frames 54 to 852 were not interpolated.
+Mean reprojection error for Nose is 8.8 px (~ 0.003 m), reached with 0.26 excluded cameras. 
+  Frames 54 to 759, 763 to 811, 825 to 852 were not interpolated.
+Mean reprojection error for RShoulder is 12.8 px (~ 0.005 m), reached with 0.26 excluded cameras. 
+  Frames 54 to 224, 274 to 312, 329 to 366, 431 to 472, 758 to 852 were not interpolated.
+Mean reprojection error for RElbow is 8.6 px (~ 0.003 m), reached with 0.26 excluded cameras. 
+  Frames 54 to 81, 89 to 132, 142 to 280, 303 to 336, 358 to 391, 414 to 440, 464 to 597, 623 to 712, 734 to 852 were not interpolated.
+Mean reprojection error for RWrist is 8.2 px (~ 0.003 m), reached with 0.26 excluded cameras. 
+  Frames 54 to 74, 80 to 120, 197 to 223, 254 to 274, 309 to 330, 334 to 360, 470 to 491, 520 to 542, 566 to 605, 627 to 657, 678 to 720 were not interpolated.
+Mean reprojection error for LShoulder is nan px (~ nan m), reached with 0.26 excluded cameras. 
+  Frames 54 to 852 were not interpolated.
+Mean reprojection error for LElbow is nan px (~ nan m), reached with 0.26 excluded cameras. 
+  Frames 54 to 852 were not interpolated.
+Mean reprojection error for LWrist is nan px (~ nan m), reached with 0.26 excluded cameras. 
+  Frames 54 to 852 were not interpolated.
+
+--> Mean reprojection error for all points on frames 53 to 906 is 9.7 px, which roughly corresponds to 3.5 mm. 
+Cameras were excluded if likelihood was below 0.3 and if the reprojection error was above 15 px.
+Gaps were interpolated with linear method if smaller than 20 frames. Larger gaps were filled with the last valid value.
+In average, 0.89 cameras had to be excluded to reach these thresholds.
+
+Some frames could not be correctly triangulated: trial trimmed between frames [53, 906].
+You might need to tweak the triangulation parameters in Config.toml (for example, try increasing "reproj_error_threshold_triangulation").
+Camera int_cam02_img was excluded 45% of the time, and Camera int_cam01_img: 45%.
+3D coordinates are stored at C:\Users\fifty\Documents\ArmMotion\pose-3d\ArmMotion_53-905.trc.
+
+
+
+All trc files have been converted to c3d.
+Limb swapping was not handled.
+Lens distortions were not taken into account.
+
+Triangulation took 00h00m19s.
+
+
+---------------------------------------------------------------------
+Filtering 3D coordinates for , for all frames.
+On Tuesday 01. December 2026, 13:21:49
+Project directory: .
+---------------------------------------------------------------------
+
+
+Filtering 3D trc data for person 0...
+--> Outliers rejected with a Hampel filter.
+--> Filter type: Butterworth low-pass. Order 4, Cut-off frequency 6 Hz.
+Filtered 3D .trc coordinates are stored at C:\Users\fifty\Documents\ArmMotion\pose-3d\ArmMotion_1-1289_filt_butterworth.trc.
+All filtered trc files have been converted to c3d.
+Filtering plots are saved in C:\Users\fifty\Documents\ArmMotion\pose-3d\filtering_plots_ik.
+
+Filtering 3D trc data for person 1...
+--> Outliers rejected with a Hampel filter.
+--> Filter type: Butterworth low-pass. Order 4, Cut-off frequency 6 Hz.
+Filtered 3D .trc coordinates are stored at C:\Users\fifty\Documents\ArmMotion\pose-3d\ArmMotion_53-905_filt_butterworth.trc.
+All filtered trc files have been converted to c3d.
+Filtering plots are saved in C:\Users\fifty\Documents\ArmMotion\pose-3d\filtering_plots_ik.
+
+
+
+---------------------------------------------------------------------
+Augmentation process for , for all frames.
+On Tuesday 01. December 2026, 13:22:29
+Project directory: .
+---------------------------------------------------------------------
+
+Subject height automatically calculated for ArmMotion_1-1289_filt_butterworth.trc: 0.49 m
+
+Subject height automatically calculated for ArmMotion_53-905_filt_butterworth.trc: 1.93 m
+
+Number of subject masses does not match number of TRC files. Missing masses are set to 70kg.
+
+Using Stanford LSTM v0.3 augmenter model. Feet are NOT vertically offset to be at floor level.
+Running v0.3_lower marker augmentation.
+Running v0.3_upper marker augmentation.
+Augmented marker coordinates are stored at C:\Users\fifty\Documents\ArmMotion\pose-3d\ArmMotion_1-1289_filt_butterworth_LSTM.trc.
+Augmented trc files have been converted to c3d.
+
+Using Stanford LSTM v0.3 augmenter model. Feet are NOT vertically offset to be at floor level.
+Running v0.3_lower marker augmentation.
+Running v0.3_upper marker augmentation.
+Augmented marker coordinates are stored at C:\Users\fifty\Documents\ArmMotion\pose-3d\ArmMotion_53-905_filt_butterworth_LSTM.trc.
+Augmented trc files have been converted to c3d.
+
+Marker augmentation took 00h00m01s.
+
+
+---------------------------------------------------------------------
+OpenSim scaling and inverse kinematics for , for all frames.
+On Tuesday 01. December 2026, 13:22:33
+Project directory: .
+---------------------------------------------------------------------
+
+Subject height automatically calculated for ArmMotion_1-1289_filt_butterworth_LSTM.trc: 0.49 m
+Subject height automatically calculated for ArmMotion_53-905_filt_butterworth_LSTM.trc: 1.93 m
+Number of subject masses does not match number of TRC files. Missing masses are set to 70kg.
+
+Subject mass: 70.0 kg
+
+Scaling TRC file: C:\Users\fifty\Documents\ArmMotion\pose-3d\ArmMotion_1-1289_filt_butterworth_LSTM.trc...
+	Done. Scaled model saved to C:\Users\fifty\Documents\ArmMotion\kinematics\ArmMotion_1-1289_filt_butterworth_LSTM_scaled.osim
+Subject mass: 70 kg
+
+Scaling TRC file: C:\Users\fifty\Documents\ArmMotion\pose-3d\ArmMotion_53-905_filt_butterworth_LSTM.trc...
+	Done. Scaled model saved to C:\Users\fifty\Documents\ArmMotion\kinematics\ArmMotion_53-905_filt_butterworth_LSTM_scaled.osim
+
+Running inverse kinematics...
+Running inverse kinematics on C:\Users\fifty\Documents\ArmMotion\pose-3d\ArmMotion_1-1289_filt_butterworth_LSTM.trc
+	Done. Joint angle data saved to C:\Users\fifty\Documents\ArmMotion\kinematics\ArmMotion_1-1289_filt_butterworth_LSTM.mot
+
+Running inverse kinematics on C:\Users\fifty\Documents\ArmMotion\pose-3d\ArmMotion_53-905_filt_butterworth_LSTM.trc
+	Done. Joint angle data saved to C:\Users\fifty\Documents\ArmMotion\kinematics\ArmMotion_53-905_filt_butterworth_LSTM.mot
+
+OpenSim logs saved to C:\Users\fifty\Documents\ArmMotion\kinematics\opensim_logs.txt.
+
+OpenSim scaling and inverse kinematics took 00h01m48s.
+
+
+---------------------------------------------------------------------
+Camera calibration
+On Tuesday 01. December 2026, 13:25:04
+Calibration directory: C:\Users\fifty\Documents\ArmMotion\calibration
+---------------------------------------------------------------------
+
+
+Preexisting calibration file found: 'C:\Users\fifty\Documents\ArmMotion\calibration\Calib_board.toml'.
+
+Retrieving intrinsic parameters from file. Set "overwrite_intrinsics" to true in Config.toml to recalculate them.
+
+Extrinsic parameters won't be calculated. Set "calculate_extrinsics" to true in Config.toml to calculate them.
+
+--> Residual (RMS) calibration errors for each camera are respectively [0.0, 0.0] px, 
+which corresponds to [0.0, 0.0] mm.
+
+Calibration file is stored at C:\Users\fifty\Documents\ArmMotion\calibration\Calib_board.toml.
+
+Calibration took 0.02 seconds.
+
+
+---------------------------------------------------------------------
+Pose estimation for , for all frames.
+On Tuesday 01. December 2026, 13:25:04
 Project directory: .
 ---------------------------------------------------------------------
 
@@ -45,12 +282,12 @@ Using cpu device with openvino backend.
 --> Output video saved to C:\Users\fifty\Documents\ArmMotion\pose\cam01_pose.mp4.
 --> Output video saved to C:\Users\fifty\Documents\ArmMotion\pose\cam02_pose.mp4.
 
-Pose estimation took 00h05m05s.
+Pose estimation took 00h02m09s.
 
 
 ---------------------------------------------------------------------
 Camera synchronization for , for all frames.
-On Thursday 05. November 2026, 14:16:10
+On Tuesday 01. December 2026, 13:27:15
 Project directory: .
 ---------------------------------------------------------------------
 
@@ -64,7 +301,445 @@ These keypoints are filtered with a Butterworth filter (cut-off frequency: 6 Hz,
 They are removed when their likelihood is below 0.4.
 
 
---> Camera cam02 and cam01: 0 frames offset (0 on the selected section), correlation 0.86.
+--> Camera cam02 and cam01: 1 frames offset (1 on the selected section), correlation 0.89.
+Synchronization plots saved in C:\Users\fifty\Documents\ArmMotion\pose-sync.
+Synchronized json files saved in C:\Users\fifty\Documents\ArmMotion\pose-sync.
+
+Synchronization took 00h00m22s.
+
+
+---------------------------------------------------------------------
+Associating persons for , for all frames.
+On Tuesday 01. December 2026, 13:27:37
+Project directory: .
+---------------------------------------------------------------------
+
+
+Single-person analysis selected.
+
+--> Mean reprojection error for Neck point on all frames is nan px, which roughly corresponds to nan mm. 
+--> In average, 2.0 cameras had to be excluded to reach the demanded 20 px error threshold after excluding points with likelihood below 0.3.
+
+Tracked json files are stored in C:\Users\fifty\Documents\ArmMotion\pose-associated.
+
+Associating persons took 00h00m09s.
+
+
+---------------------------------------------------------------------
+Triangulation of 2D points for , for all frames.
+On Tuesday 01. December 2026, 13:27:46
+Project directory: .
+---------------------------------------------------------------------
+
+Triangulating in single-person mode.
+
+Person 0: Less than 10 valid frames in a row. Deleting person.
+
+---------------------------------------------------------------------
+Camera calibration
+On Tuesday 01. December 2026, 13:30:18
+Calibration directory: C:\Users\fifty\Documents\ArmMotion\calibration
+---------------------------------------------------------------------
+
+
+Preexisting calibration file found: 'C:\Users\fifty\Documents\ArmMotion\calibration\Calib_board.toml'.
+
+Retrieving intrinsic parameters from file. Set "overwrite_intrinsics" to true in Config.toml to recalculate them.
+
+Extrinsic parameters won't be calculated. Set "calculate_extrinsics" to true in Config.toml to calculate them.
+
+--> Residual (RMS) calibration errors for each camera are respectively [0.0, 0.0] px, 
+which corresponds to [0.0, 0.0] mm.
+
+Calibration file is stored at C:\Users\fifty\Documents\ArmMotion\calibration\Calib_board.toml.
+
+Calibration took 0.00 seconds.
+
+
+---------------------------------------------------------------------
+Pose estimation for , for all frames.
+On Tuesday 01. December 2026, 13:30:18
+Project directory: .
+---------------------------------------------------------------------
+
+Estimating pose...
+
+Using model HALPE_26 for Body_with_feet pose estimation in balanced mode.
+Persons detection is run every 4 frames (pose estimation is run for every frame). Tracking is done with sports2d: match_by keypoints, predict_displacement False. Detections are dropped if their average keypoint likelihood is below 0.5.
+No valid CUDA, ROCM, or MPS installation found: using OpenVINO backend with CPU. Does not work on macOS for RTMO models.
+Cannot run pose estimation in parallel with display_detection=true. Set it to false for faster pose estimation.
+Tracking is performed with sports2d.
+
+Found 2 video files in videos.
+Using cpu device with openvino backend.
+--> Output video saved to C:\Users\fifty\Documents\ArmMotion\pose\cam01_pose.mp4.
+--> Output video saved to C:\Users\fifty\Documents\ArmMotion\pose\cam02_pose.mp4.
+
+Pose estimation took 00h01m16s.
+
+
+---------------------------------------------------------------------
+Camera synchronization for , for all frames.
+On Tuesday 01. December 2026, 13:31:36
+Project directory: .
+---------------------------------------------------------------------
+
+Synchronizing...
+Selected keypoints: ['RWrist', 'RElbow', 'RShoulder']
+--> Camera #0: selected person #0 at time 0.00 ± 2.00 s
+--> Camera #1: selected person #0 at time 0.00 ± 2.00 s
+
+Keypoints used to compute the best synchronization offset: ['RWrist', 'RElbow', 'RShoulder'].
+These keypoints are filtered with a Butterworth filter (cut-off frequency: 6 Hz, order: 4).
+They are removed when their likelihood is below 0.4.
+
+
+--> Camera cam02 and cam01: 1 frames offset (1 on the selected section), correlation 0.56.
+Synchronization plots saved in C:\Users\fifty\Documents\ArmMotion\pose-sync.
+Synchronized json files saved in C:\Users\fifty\Documents\ArmMotion\pose-sync.
+
+Synchronization took 00h00m25s.
+
+
+---------------------------------------------------------------------
+Associating persons for , for all frames.
+On Tuesday 01. December 2026, 13:32:01
+Project directory: .
+---------------------------------------------------------------------
+
+
+Single-person analysis selected.
+
+--> Mean reprojection error for Neck point on all frames is nan px, which roughly corresponds to nan mm. 
+--> In average, 2.0 cameras had to be excluded to reach the demanded 20 px error threshold after excluding points with likelihood below 0.3.
+
+Tracked json files are stored in C:\Users\fifty\Documents\ArmMotion\pose-associated.
+
+Associating persons took 00h00m04s.
+
+
+---------------------------------------------------------------------
+Triangulation of 2D points for , for all frames.
+On Tuesday 01. December 2026, 13:32:06
+Project directory: .
+---------------------------------------------------------------------
+
+Triangulating in single-person mode.
+
+Person 0: Less than 10 valid frames in a row. Deleting person.
+
+---------------------------------------------------------------------
+Camera calibration
+On Tuesday 01. December 2026, 13:34:57
+Calibration directory: C:\Users\fifty\Documents\ArmMotion\calibration
+---------------------------------------------------------------------
+
+
+Preexisting calibration file found: 'C:\Users\fifty\Documents\ArmMotion\calibration\Calib_board.toml'.
+
+Retrieving intrinsic parameters from file. Set "overwrite_intrinsics" to true in Config.toml to recalculate them.
+
+Extrinsic parameters won't be calculated. Set "calculate_extrinsics" to true in Config.toml to calculate them.
+
+--> Residual (RMS) calibration errors for each camera are respectively [0.0, 0.0] px, 
+which corresponds to [0.0, 0.0] mm.
+
+Calibration file is stored at C:\Users\fifty\Documents\ArmMotion\calibration\Calib_board.toml.
+
+Calibration took 0.00 seconds.
+
+
+---------------------------------------------------------------------
+Pose estimation for , for all frames.
+On Tuesday 01. December 2026, 13:34:57
+Project directory: .
+---------------------------------------------------------------------
+
+Estimating pose...
+
+Using model HALPE_26 for Body_with_feet pose estimation in balanced mode.
+Persons detection is run every 4 frames (pose estimation is run for every frame). Tracking is done with sports2d: match_by keypoints, predict_displacement False. Detections are dropped if their average keypoint likelihood is below 0.5.
+No valid CUDA, ROCM, or MPS installation found: using OpenVINO backend with CPU. Does not work on macOS for RTMO models.
+Cannot run pose estimation in parallel with display_detection=true. Set it to false for faster pose estimation.
+Tracking is performed with sports2d.
+
+Found 2 video files in videos.
+Using cpu device with openvino backend.
+--> Output video saved to C:\Users\fifty\Documents\ArmMotion\pose\cam01_pose.mp4.
+--> Output video saved to C:\Users\fifty\Documents\ArmMotion\pose\cam02_pose.mp4.
+
+Pose estimation took 00h02m03s.
+
+
+---------------------------------------------------------------------
+Camera synchronization for , for all frames.
+On Tuesday 01. December 2026, 13:37:01
+Project directory: .
+---------------------------------------------------------------------
+
+Synchronizing...
+Selected keypoints: ['RWrist', 'RElbow', 'RShoulder']
+--> Camera #0: selected person #0 at time 0.00 ± 2.00 s
+--> Camera #1: selected person #0 at time 0.00 ± 2.00 s
+
+Keypoints used to compute the best synchronization offset: ['RWrist', 'RElbow', 'RShoulder'].
+These keypoints are filtered with a Butterworth filter (cut-off frequency: 6 Hz, order: 4).
+They are removed when their likelihood is below 0.4.
+
+
+--> Camera cam01 and cam02: 0 frames offset (0 on the selected section), correlation 0.7.
+Synchronization plots saved in C:\Users\fifty\Documents\ArmMotion\pose-sync.
+Synchronized json files saved in C:\Users\fifty\Documents\ArmMotion\pose-sync.
+
+Synchronization took 00h00m58s.
+
+
+---------------------------------------------------------------------
+Associating persons for , for all frames.
+On Tuesday 01. December 2026, 13:37:59
+Project directory: .
+---------------------------------------------------------------------
+
+
+Single-person analysis selected.
+
+--> Mean reprojection error for Neck point on all frames is nan px, which roughly corresponds to nan mm. 
+--> In average, 2.0 cameras had to be excluded to reach the demanded 20 px error threshold after excluding points with likelihood below 0.3.
+
+Tracked json files are stored in C:\Users\fifty\Documents\ArmMotion\pose-associated.
+
+Associating persons took 00h00m08s.
+
+
+---------------------------------------------------------------------
+Triangulation of 2D points for , for all frames.
+On Tuesday 01. December 2026, 13:38:07
+Project directory: .
+---------------------------------------------------------------------
+
+Triangulating in single-person mode.
+
+Person 0: Less than 10 valid frames in a row. Deleting person.
+
+---------------------------------------------------------------------
+Camera calibration
+On Tuesday 01. December 2026, 13:45:14
+Calibration directory: C:\Users\fifty\Documents\ArmMotion\calibration
+---------------------------------------------------------------------
+
+
+Preexisting calibration file found: 'C:\Users\fifty\Documents\ArmMotion\calibration\Calib_board.toml'.
+
+Retrieving intrinsic parameters from file. Set "overwrite_intrinsics" to true in Config.toml to recalculate them.
+
+Extrinsic parameters won't be calculated. Set "calculate_extrinsics" to true in Config.toml to calculate them.
+
+--> Residual (RMS) calibration errors for each camera are respectively [0.0, 0.0] px, 
+which corresponds to [0.0, 0.0] mm.
+
+Calibration file is stored at C:\Users\fifty\Documents\ArmMotion\calibration\Calib_board.toml.
+
+Calibration took 0.00 seconds.
+
+
+---------------------------------------------------------------------
+Pose estimation for , for all frames.
+On Tuesday 01. December 2026, 13:45:14
+Project directory: .
+---------------------------------------------------------------------
+
+Estimating pose...
+
+Using model COCO_17 for Body pose estimation in balanced mode.
+Overwriting previous pose estimation. Set overwrite_pose to false in Config.toml if you want to keep the previous results.
+Persons detection is run every 4 frames (pose estimation is run for every frame). Tracking is done with sports2d: match_by keypoints, predict_displacement False. Detections are dropped if their average keypoint likelihood is below 0.5.
+No valid CUDA, ROCM, or MPS installation found: using OpenVINO backend with CPU. Does not work on macOS for RTMO models.
+Cannot run pose estimation in parallel with display_detection=true. Set it to false for faster pose estimation.
+Tracking is performed with sports2d.
+
+Found 2 video files in videos.
+Using cpu device with openvino backend.
+
+---------------------------------------------------------------------
+Camera calibration
+On Tuesday 01. December 2026, 13:45:37
+Calibration directory: C:\Users\fifty\Documents\ArmMotion\calibration
+---------------------------------------------------------------------
+
+
+Preexisting calibration file found: 'C:\Users\fifty\Documents\ArmMotion\calibration\Calib_board.toml'.
+
+Retrieving intrinsic parameters from file. Set "overwrite_intrinsics" to true in Config.toml to recalculate them.
+
+Extrinsic parameters won't be calculated. Set "calculate_extrinsics" to true in Config.toml to calculate them.
+
+--> Residual (RMS) calibration errors for each camera are respectively [0.0, 0.0] px, 
+which corresponds to [0.0, 0.0] mm.
+
+Calibration file is stored at C:\Users\fifty\Documents\ArmMotion\calibration\Calib_board.toml.
+
+Calibration took 0.00 seconds.
+
+
+---------------------------------------------------------------------
+Pose estimation for , for all frames.
+On Tuesday 01. December 2026, 13:45:37
+Project directory: .
+---------------------------------------------------------------------
+
+Estimating pose...
+
+Using model COCO_17 for Body pose estimation in balanced mode.
+Persons detection is run every 4 frames (pose estimation is run for every frame). Tracking is done with sports2d: match_by keypoints, predict_displacement False. Detections are dropped if their average keypoint likelihood is below 0.5.
+No valid CUDA, ROCM, or MPS installation found: using OpenVINO backend with CPU. Does not work on macOS for RTMO models.
+Cannot run pose estimation in parallel with display_detection=true. Set it to false for faster pose estimation.
+Tracking is performed with sports2d.
+
+Found 2 video files in videos.
+Using cpu device with openvino backend.
+--> Output video saved to C:\Users\fifty\Documents\ArmMotion\pose\cam01_pose.mp4.
+--> Output video saved to C:\Users\fifty\Documents\ArmMotion\pose\cam02_pose.mp4.
+
+Pose estimation took 00h01m56s.
+
+
+---------------------------------------------------------------------
+Camera synchronization for , for all frames.
+On Tuesday 01. December 2026, 13:47:34
+Project directory: .
+---------------------------------------------------------------------
+
+Synchronizing...
+Selected keypoints: ['RWrist', 'RElbow', 'RShoulder']
+--> Camera #0: selected person #0 at time 0.00 ± 2.00 s
+--> Camera #1: selected person #0 at time 0.00 ± 2.00 s
+
+Keypoints used to compute the best synchronization offset: ['RWrist', 'RElbow', 'RShoulder'].
+These keypoints are filtered with a Butterworth filter (cut-off frequency: 6 Hz, order: 4).
+They are removed when their likelihood is below 0.4.
+
+
+--> Camera cam01 and cam02: 5 frames offset (5 on the selected section), correlation 0.9.
+Synchronization plots saved in C:\Users\fifty\Documents\ArmMotion\pose-sync.
+Synchronized json files saved in C:\Users\fifty\Documents\ArmMotion\pose-sync.
+
+Synchronization took 00h00m32s.
+
+
+---------------------------------------------------------------------
+Associating persons for , for all frames.
+On Tuesday 01. December 2026, 13:48:06
+Project directory: .
+---------------------------------------------------------------------
+
+
+Single-person analysis selected.
+Neck not found in COCO_17, consider editing tracked_keypoint in Config.toml. Tracking Nose instead.
+
+--> Mean reprojection error for Neck point on all frames is nan px, which roughly corresponds to nan mm. 
+--> In average, 2.0 cameras had to be excluded to reach the demanded 20 px error threshold after excluding points with likelihood below 0.3.
+
+Tracked json files are stored in C:\Users\fifty\Documents\ArmMotion\pose-associated.
+
+Associating persons took 00h00m08s.
+
+
+---------------------------------------------------------------------
+Triangulation of 2D points for , for all frames.
+On Tuesday 01. December 2026, 13:48:15
+Project directory: .
+---------------------------------------------------------------------
+
+Triangulating in single-person mode.
+
+Person 0: Less than 10 valid frames in a row. Deleting person.
+
+---------------------------------------------------------------------
+Triangulation of 2D points for , for all frames.
+On Tuesday 01. December 2026, 13:50:41
+Project directory: .
+---------------------------------------------------------------------
+
+Triangulating in single-person mode.
+
+Person 0: Less than 10 valid frames in a row. Deleting person.
+
+---------------------------------------------------------------------
+Triangulation of 2D points for , for all frames.
+On Tuesday 01. December 2026, 13:51:28
+Project directory: .
+---------------------------------------------------------------------
+
+Triangulating in single-person mode.
+
+Person 0: Less than 10 valid frames in a row. Deleting person.
+
+---------------------------------------------------------------------
+Camera calibration
+On Tuesday 01. December 2026, 13:55:14
+Calibration directory: C:\Users\fifty\Documents\ArmMotion\calibration
+---------------------------------------------------------------------
+
+
+Preexisting calibration file found: 'C:\Users\fifty\Documents\ArmMotion\calibration\Calib_board.toml'.
+
+Retrieving intrinsic parameters from file. Set "overwrite_intrinsics" to true in Config.toml to recalculate them.
+
+Calculating extrinsic parameters...
+
+Camera cam01_ext.jpg:
+cam01_ext.jpg: Corners not found: please label them by hand.
+
+Camera cam02_ext.jpg:
+cam02_ext.jpg: Corners not found: please label them by hand.
+
+--> Residual (RMS) calibration errors for each camera are respectively [30.834, 8.547] px, 
+which corresponds to [6.506, 12.59] mm.
+
+Calibration file is stored at C:\Users\fifty\Documents\ArmMotion\calibration\Calib_board.toml.
+
+Calibration took 130.20 seconds.
+
+
+---------------------------------------------------------------------
+Pose estimation for , for all frames.
+On Tuesday 01. December 2026, 13:57:25
+Project directory: .
+---------------------------------------------------------------------
+
+Estimating pose...
+
+Using model COCO_17 for Body pose estimation in balanced mode.
+Persons detection is run every 4 frames (pose estimation is run for every frame). Tracking is done with sports2d: match_by keypoints, predict_displacement False. Detections are dropped if their average keypoint likelihood is below 0.5.
+No valid CUDA, ROCM, or MPS installation found: using OpenVINO backend with CPU. Does not work on macOS for RTMO models.
+Cannot run pose estimation in parallel with display_detection=true. Set it to false for faster pose estimation.
+Tracking is performed with sports2d.
+
+Found 2 video files in videos.
+Using cpu device with openvino backend.
+--> Output video saved to C:\Users\fifty\Documents\ArmMotion\pose\cam01_pose.mp4.
+--> Output video saved to C:\Users\fifty\Documents\ArmMotion\pose\cam02_pose.mp4.
+
+Pose estimation took 00h03m20s.
+
+
+---------------------------------------------------------------------
+Camera synchronization for , for all frames.
+On Tuesday 01. December 2026, 14:00:46
+Project directory: .
+---------------------------------------------------------------------
+
+Synchronizing...
+Selected keypoints: ['RWrist', 'RElbow', 'RShoulder']
+--> Camera #0: selected person #0 at time 0.00 ± 2.00 s
+--> Camera #1: selected person #0 at time 0.00 ± 2.00 s
+
+Keypoints used to compute the best synchronization offset: ['RWrist', 'RElbow', 'RShoulder'].
+These keypoints are filtered with a Butterworth filter (cut-off frequency: 6 Hz, order: 4).
+They are removed when their likelihood is below 0.4.
+
+
+--> Camera cam02 and cam01: -1 frames offset (-1 on the selected section), correlation 0.95.
 Synchronization plots saved in C:\Users\fifty\Documents\ArmMotion\pose-sync.
 Synchronized json files saved in C:\Users\fifty\Documents\ArmMotion\pose-sync.
 
@@ -73,15 +748,1717 @@ Synchronization took 00h00m47s.
 
 ---------------------------------------------------------------------
 Associating persons for , for all frames.
-On Thursday 05. November 2026, 14:16:57
+On Tuesday 01. December 2026, 14:01:33
+Project directory: .
+---------------------------------------------------------------------
+
+
+Single-person analysis selected.
+Neck not found in COCO_17, consider editing tracked_keypoint in Config.toml. Tracking Nose instead.
+
+--> Mean reprojection error for Neck point on all frames is 81.9 px, which roughly corresponds to 17.3 mm. 
+--> In average, 0.02 cameras had to be excluded to reach the demanded 20 px error threshold after excluding points with likelihood below 0.3.
+
+Tracked json files are stored in C:\Users\fifty\Documents\ArmMotion\pose-associated.
+
+Associating persons took 00h00m20s.
+
+
+---------------------------------------------------------------------
+Triangulation of 2D points for , for all frames.
+On Tuesday 01. December 2026, 14:01:53
+Project directory: .
+---------------------------------------------------------------------
+
+Triangulating in single-person mode.
+
+Mean reprojection error for RHip is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 15 to 1275 were not interpolated.
+Mean reprojection error for RKnee is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 15 to 1275 were not interpolated.
+Mean reprojection error for RAnkle is nan px (~ nan m), reached with 1.99 excluded cameras. 
+  Frames 15 to 1275 were not interpolated.
+Mean reprojection error for LHip is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 15 to 1275 were not interpolated.
+Mean reprojection error for LKnee is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 15 to 1275 were not interpolated.
+Mean reprojection error for LAnkle is nan px (~ nan m), reached with 2.0 excluded cameras. 
+  Frames 15 to 1275 were not interpolated.
+Mean reprojection error for Nose is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 15 to 1275 were not interpolated.
+Mean reprojection error for RShoulder is 6.4 px (~ 0.001 m), reached with 0.0 excluded cameras. 
+  Frames 15 to 25 were interpolated.
+  Frames 287 to 316, 318 to 353, 1247 to 1275 were not interpolated.
+Mean reprojection error for RElbow is 7.9 px (~ 0.002 m), reached with 0.0 excluded cameras. 
+  Frames 54 to 129, 192 to 266, 272 to 397, 482 to 710, 772 to 796, 798 to 1058, 1072 to 1115, 1155 to 1179, 1187 to 1232 were not interpolated.
+Mean reprojection error for RWrist is 5.9 px (~ 0.001 m), reached with 0.0 excluded cameras. 
+  Frames 1268 to 1275 were interpolated.
+  Frames 15 to 54, 57 to 128, 131 to 478, 481 to 605, 613 to 740, 745 to 1072, 1074 to 1118, 1120 to 1148, 1159 to 1236 were not interpolated.
+Mean reprojection error for LShoulder is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 15 to 1275 were not interpolated.
+Mean reprojection error for LElbow is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 15 to 1275 were not interpolated.
+Mean reprojection error for LWrist is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 15 to 1275 were not interpolated.
+
+--> Mean reprojection error for all points on frames 14 to 1290 is 6.4 px, which roughly corresponds to 1.4 mm. 
+Cameras were excluded if likelihood was below 0.3 and if the reprojection error was above 15 px.
+Gaps were interpolated with linear method if smaller than 20 frames. Larger gaps were filled with the last valid value.
+In average, 0.31 cameras had to be excluded to reach these thresholds.
+
+Some frames could not be correctly triangulated: trial trimmed between frames [14, 1290].
+You might need to tweak the triangulation parameters in Config.toml (for example, try increasing "reproj_error_threshold_triangulation").
+Camera int_cam02_img was excluded 15% of the time, and Camera int_cam01_img: 15%.
+3D coordinates are stored at C:\Users\fifty\Documents\ArmMotion\pose-3d\ArmMotion_14-1289.trc.
+
+
+
+All trc files have been converted to c3d.
+Limb swapping was not handled.
+Lens distortions were not taken into account.
+
+Triangulation took 00h00m20s.
+
+
+---------------------------------------------------------------------
+Filtering 3D coordinates for , for all frames.
+On Tuesday 01. December 2026, 14:02:14
+Project directory: .
+---------------------------------------------------------------------
+
+
+Filtering 3D trc data for person 0...
+--> Outliers rejected with a Hampel filter.
+--> Filter type: Butterworth low-pass. Order 4, Cut-off frequency 6 Hz.
+Filtered 3D .trc coordinates are stored at C:\Users\fifty\Documents\ArmMotion\pose-3d\ArmMotion_14-1289_filt_butterworth.trc.
+All filtered trc files have been converted to c3d.
+Filtering plots are saved in C:\Users\fifty\Documents\ArmMotion\pose-3d\filtering_plots_ik.
+
+
+
+---------------------------------------------------------------------
+Augmentation process for , for all frames.
+On Tuesday 01. December 2026, 14:02:27
+Project directory: .
+---------------------------------------------------------------------
+
+The Heel marker is missing from your model. Considering Foot to Heel size as 10 cm.
+The Head marker is missing from your model. Considering Neck to Head size as 1.33 times Neck to MidShoulder size.
+Subject height automatically calculated for ArmMotion_14-1289_filt_butterworth.trc: 0.55 m
+
+
+Using Stanford LSTM v0.3 augmenter model. Feet are NOT vertically offset to be at floor level.
+v0.3_lower marker augmentation requires ['LSmallToe', 'RSmallToe', 'LHeel', 'LBigToe', 'RHeel', 'RBigToe'] markers and they are not present in the TRC file. Skipping.
+Running v0.3_upper marker augmentation.
+Augmented marker coordinates are stored at C:\Users\fifty\Documents\ArmMotion\pose-3d\ArmMotion_14-1289_filt_butterworth_LSTM.trc.
+Augmented trc files have been converted to c3d.
+
+Marker augmentation took 00h00m00s.
+
+
+---------------------------------------------------------------------
+OpenSim scaling and inverse kinematics for , for all frames.
+On Tuesday 01. December 2026, 14:02:27
+Project directory: .
+---------------------------------------------------------------------
+
+The Heel marker is missing from your model. Considering Foot to Heel size as 10 cm.
+The Head marker is missing from your model. Considering Neck to Head size as 1.33 times Neck to MidShoulder size.
+Subject height automatically calculated for ArmMotion_14-1289_filt_butterworth_LSTM.trc: 0.55 m
+Subject mass: 70.0 kg
+
+Scaling TRC file: C:\Users\fifty\Documents\ArmMotion\pose-3d\ArmMotion_14-1289_filt_butterworth_LSTM.trc...
+	Done. Scaled model saved to C:\Users\fifty\Documents\ArmMotion\kinematics\ArmMotion_14-1289_filt_butterworth_LSTM_scaled.osim
+
+Running inverse kinematics...
+Running inverse kinematics on C:\Users\fifty\Documents\ArmMotion\pose-3d\ArmMotion_14-1289_filt_butterworth_LSTM.trc
+
+---------------------------------------------------------------------
+Camera calibration
+On Tuesday 01. December 2026, 14:43:35
+Calibration directory: C:\Users\fifty\Documents\ArmMotion\calibration
+---------------------------------------------------------------------
+
+
+Preexisting calibration file found: 'C:\Users\fifty\Documents\ArmMotion\calibration\Calib_board.toml'.
+
+Retrieving intrinsic parameters from file. Set "overwrite_intrinsics" to true in Config.toml to recalculate them.
+
+Calculating extrinsic parameters...
+
+Camera cam01_ext.jpg:
+cam01_ext.jpg: Corners not found: please label them by hand.
+
+Camera cam02_ext.jpg:
+cam02_ext.jpg: Corners not found: please label them by hand.
+
+--> Residual (RMS) calibration errors for each camera are respectively [9.022, 1.633] px, 
+which corresponds to [4.349, 2.59] mm.
+
+Calibration file is stored at C:\Users\fifty\Documents\ArmMotion\calibration\Calib_board.toml.
+
+Calibration took 158.91 seconds.
+
+
+---------------------------------------------------------------------
+Pose estimation for , for all frames.
+On Tuesday 01. December 2026, 14:46:14
+Project directory: .
+---------------------------------------------------------------------
+
+Estimating pose...
+
+Using model COCO_17 for Body pose estimation in balanced mode.
+Persons detection is run every 4 frames (pose estimation is run for every frame). Tracking is done with sports2d: match_by keypoints, predict_displacement False. Detections are dropped if their average keypoint likelihood is below 0.5.
+No valid CUDA, ROCM, or MPS installation found: using OpenVINO backend with CPU. Does not work on macOS for RTMO models.
+Cannot run pose estimation in parallel with display_detection=true. Set it to false for faster pose estimation.
+Tracking is performed with sports2d.
+
+Found 2 video files in videos.
+Using cpu device with openvino backend.
+--> Output video saved to C:\Users\fifty\Documents\ArmMotion\pose\cam01_pose.mp4.
+--> Output video saved to C:\Users\fifty\Documents\ArmMotion\pose\cam02_pose.mp4.
+
+Pose estimation took 00h09m00s.
+
+
+---------------------------------------------------------------------
+Camera synchronization for , for all frames.
+On Tuesday 01. December 2026, 14:55:16
+Project directory: .
+---------------------------------------------------------------------
+
+Synchronizing...
+Selected keypoints: ['RShoulder', 'RElbow', 'RWrist']
+--> Camera #0: selected person #0 at time 0.00 ± 2.00 s
+--> Camera #1: selected person #0 at time 0.00 ± 2.00 s
+
+Keypoints used to compute the best synchronization offset: ['RShoulder', 'RElbow', 'RWrist'].
+These keypoints are filtered with a Butterworth filter (cut-off frequency: 6 Hz, order: 4).
+They are removed when their likelihood is below 0.4.
+
+
+--> Camera cam02 and cam01: 1 frames offset (1 on the selected section), correlation 0.98.
+Synchronization plots saved in C:\Users\fifty\Documents\ArmMotion\pose-sync.
+Synchronized json files saved in C:\Users\fifty\Documents\ArmMotion\pose-sync.
+
+Synchronization took 00h00m51s.
+
+
+---------------------------------------------------------------------
+Associating persons for , for all frames.
+On Tuesday 01. December 2026, 14:56:07
+Project directory: .
+---------------------------------------------------------------------
+
+
+Single-person analysis selected.
+Neck not found in COCO_17, consider editing tracked_keypoint in Config.toml. Tracking Nose instead.
+
+--> Mean reprojection error for Neck point on all frames is 4.7 px, which roughly corresponds to 2.3 mm. 
+--> In average, 0.0 cameras had to be excluded to reach the demanded 20 px error threshold after excluding points with likelihood below 0.3.
+
+Tracked json files are stored in C:\Users\fifty\Documents\ArmMotion\pose-associated.
+
+Associating persons took 00h00m18s.
+
+
+---------------------------------------------------------------------
+Triangulation of 2D points for , for all frames.
+On Tuesday 01. December 2026, 14:56:25
+Project directory: .
+---------------------------------------------------------------------
+
+Triangulating in single-person mode.
+
+Mean reprojection error for RHip is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 2 to 865 were not interpolated.
+Mean reprojection error for RKnee is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 2 to 865 were not interpolated.
+Mean reprojection error for RAnkle is nan px (~ nan m), reached with 1.21 excluded cameras. 
+  Frames 2 to 865 were not interpolated.
+Mean reprojection error for LHip is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 2 to 865 were not interpolated.
+Mean reprojection error for LKnee is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 2 to 865 were not interpolated.
+Mean reprojection error for LAnkle is nan px (~ nan m), reached with 0.68 excluded cameras. 
+  Frames 2 to 865 were not interpolated.
+Mean reprojection error for Nose is 4.7 px (~ 0.002 m), reached with 0.0 excluded cameras. 
+  No frames needed to be interpolated.
+Mean reprojection error for RShoulder is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 2 to 865 were not interpolated.
+Mean reprojection error for RElbow is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 2 to 865 were not interpolated.
+Mean reprojection error for RWrist is 8.8 px (~ 0.004 m), reached with 0.0 excluded cameras. 
+  Frames 2 to 272, 277 to 297, 302 to 437, 477 to 865 were not interpolated.
+Mean reprojection error for LShoulder is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 2 to 865 were not interpolated.
+Mean reprojection error for LElbow is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 2 to 865 were not interpolated.
+Mean reprojection error for LWrist is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 2 to 865 were not interpolated.
+
+--> Mean reprojection error for all points on frames 1 to 867 is 4.8 px, which roughly corresponds to 2.3 mm. 
+Cameras were excluded if likelihood was below 0.3 and if the reprojection error was above 15 px.
+Gaps were interpolated with linear method if smaller than 20 frames. Larger gaps were filled with the last valid value.
+In average, 0.15 cameras had to be excluded to reach these thresholds.
+
+Some frames could not be correctly triangulated: trial trimmed between frames [1, 867].
+You might need to tweak the triangulation parameters in Config.toml (for example, try increasing "reproj_error_threshold_triangulation").
+Camera int_cam02_img was excluded 7% of the time, and Camera int_cam01_img: 7%.
+3D coordinates are stored at C:\Users\fifty\Documents\ArmMotion\pose-3d\ArmMotion_1-866.trc.
+
+
+
+All trc files have been converted to c3d.
+Limb swapping was not handled.
+Lens distortions were not taken into account.
+
+Triangulation took 00h00m22s.
+
+
+---------------------------------------------------------------------
+Filtering 3D coordinates for , for all frames.
+On Tuesday 01. December 2026, 14:56:48
+Project directory: .
+---------------------------------------------------------------------
+
+
+Filtering 3D trc data for person 0...
+--> Outliers rejected with a Hampel filter.
+--> Filter type: Butterworth low-pass. Order 4, Cut-off frequency 6 Hz.
+Filtered 3D .trc coordinates are stored at C:\Users\fifty\Documents\ArmMotion\pose-3d\ArmMotion_1-866_filt_butterworth.trc.
+All filtered trc files have been converted to c3d.
+Filtering plots are saved in C:\Users\fifty\Documents\ArmMotion\pose-3d\filtering_plots_ik.
+
+
+
+---------------------------------------------------------------------
+Augmentation process for , for all frames.
+On Tuesday 01. December 2026, 14:57:08
+Project directory: .
+---------------------------------------------------------------------
+
+The Heel marker is missing from your model. Considering Foot to Heel size as 10 cm.
+The Head marker is missing from your model. Considering Neck to Head size as 1.33 times Neck to MidShoulder size.
+Subject height automatically calculated for ArmMotion_1-866_filt_butterworth.trc: 0.76 m
+
+
+Using Stanford LSTM v0.3 augmenter model. Feet are NOT vertically offset to be at floor level.
+v0.3_lower marker augmentation requires ['LBigToe', 'RHeel', 'RBigToe', 'LSmallToe', 'RSmallToe', 'LHeel'] markers and they are not present in the TRC file. Skipping.
+Running v0.3_upper marker augmentation.
+Augmented marker coordinates are stored at C:\Users\fifty\Documents\ArmMotion\pose-3d\ArmMotion_1-866_filt_butterworth_LSTM.trc.
+Augmented trc files have been converted to c3d.
+
+Marker augmentation took 00h00m01s.
+
+
+---------------------------------------------------------------------
+OpenSim scaling and inverse kinematics for , for all frames.
+On Tuesday 01. December 2026, 14:57:10
+Project directory: .
+---------------------------------------------------------------------
+
+The Heel marker is missing from your model. Considering Foot to Heel size as 10 cm.
+The Head marker is missing from your model. Considering Neck to Head size as 1.33 times Neck to MidShoulder size.
+Subject height automatically calculated for ArmMotion_1-866_filt_butterworth_LSTM.trc: 0.76 m
+Subject mass: 70.0 kg
+
+Scaling TRC file: C:\Users\fifty\Documents\ArmMotion\pose-3d\ArmMotion_1-866_filt_butterworth_LSTM.trc...
+	Done. Scaled model saved to C:\Users\fifty\Documents\ArmMotion\kinematics\ArmMotion_1-866_filt_butterworth_LSTM_scaled.osim
+
+Running inverse kinematics...
+Running inverse kinematics on C:\Users\fifty\Documents\ArmMotion\pose-3d\ArmMotion_1-866_filt_butterworth_LSTM.trc
+	Done. Joint angle data saved to C:\Users\fifty\Documents\ArmMotion\kinematics\ArmMotion_1-866_filt_butterworth_LSTM.mot
+
+OpenSim logs saved to C:\Users\fifty\Documents\ArmMotion\kinematics\opensim_logs.txt.
+
+OpenSim scaling and inverse kinematics took 00h00m28s.
+
+
+---------------------------------------------------------------------
+Camera calibration
+On Tuesday 01. December 2026, 15:00:14
+Calibration directory: C:\Users\fifty\Documents\ArmMotion\calibration
+---------------------------------------------------------------------
+
+
+Preexisting calibration file found: 'C:\Users\fifty\Documents\ArmMotion\calibration\Calib_board.toml'.
+
+Retrieving intrinsic parameters from file. Set "overwrite_intrinsics" to true in Config.toml to recalculate them.
+
+Extrinsic parameters won't be calculated. Set "calculate_extrinsics" to true in Config.toml to calculate them.
+
+--> Residual (RMS) calibration errors for each camera are respectively [0.0, 0.0] px, 
+which corresponds to [0.0, 0.0] mm.
+
+Calibration file is stored at C:\Users\fifty\Documents\ArmMotion\calibration\Calib_board.toml.
+
+Calibration took 0.02 seconds.
+
+
+---------------------------------------------------------------------
+Pose estimation for , for all frames.
+On Tuesday 01. December 2026, 15:00:14
+Project directory: .
+---------------------------------------------------------------------
+
+Estimating pose...
+
+Using model COCO_133 for Whole_body pose estimation in balanced mode.
+Overwriting previous pose estimation. Set overwrite_pose to false in Config.toml if you want to keep the previous results.
+Persons detection is run every 4 frames (pose estimation is run for every frame). Tracking is done with sports2d: match_by keypoints, predict_displacement False. Detections are dropped if their average keypoint likelihood is below 0.5.
+No valid CUDA, ROCM, or MPS installation found: using OpenVINO backend with CPU. Does not work on macOS for RTMO models.
+Cannot run pose estimation in parallel with display_detection=true. Set it to false for faster pose estimation.
+Tracking is performed with sports2d.
+
+Found 2 video files in videos.
+Using cpu device with openvino backend.
+
+---------------------------------------------------------------------
+Camera calibration
+On Tuesday 01. December 2026, 15:04:24
+Calibration directory: C:\Users\fifty\Documents\ArmMotion\calibration
+---------------------------------------------------------------------
+
+
+Preexisting calibration file found: 'C:\Users\fifty\Documents\ArmMotion\calibration\Calib_board.toml'.
+
+Retrieving intrinsic parameters from file. Set "overwrite_intrinsics" to true in Config.toml to recalculate them.
+
+Extrinsic parameters won't be calculated. Set "calculate_extrinsics" to true in Config.toml to calculate them.
+
+--> Residual (RMS) calibration errors for each camera are respectively [0.0, 0.0] px, 
+which corresponds to [0.0, 0.0] mm.
+
+Calibration file is stored at C:\Users\fifty\Documents\ArmMotion\calibration\Calib_board.toml.
+
+Calibration took 0.01 seconds.
+
+
+---------------------------------------------------------------------
+Pose estimation for , for all frames.
+On Tuesday 01. December 2026, 15:04:25
+Project directory: .
+---------------------------------------------------------------------
+
+Estimating pose...
+
+Using model BODY_WITH_FEET  for Body_with_feet  pose estimation in balanced mode.
+
+---------------------------------------------------------------------
+Camera calibration
+On Tuesday 01. December 2026, 15:04:44
+Calibration directory: C:\Users\fifty\Documents\ArmMotion\calibration
+---------------------------------------------------------------------
+
+
+Preexisting calibration file found: 'C:\Users\fifty\Documents\ArmMotion\calibration\Calib_board.toml'.
+
+Retrieving intrinsic parameters from file. Set "overwrite_intrinsics" to true in Config.toml to recalculate them.
+
+Extrinsic parameters won't be calculated. Set "calculate_extrinsics" to true in Config.toml to calculate them.
+
+--> Residual (RMS) calibration errors for each camera are respectively [0.0, 0.0] px, 
+which corresponds to [0.0, 0.0] mm.
+
+Calibration file is stored at C:\Users\fifty\Documents\ArmMotion\calibration\Calib_board.toml.
+
+Calibration took 0.00 seconds.
+
+
+---------------------------------------------------------------------
+Pose estimation for , for all frames.
+On Tuesday 01. December 2026, 15:04:44
+Project directory: .
+---------------------------------------------------------------------
+
+Estimating pose...
+
+Using model HALPE_26 for Body_with_feet pose estimation in balanced mode.
+Persons detection is run every 4 frames (pose estimation is run for every frame). Tracking is done with sports2d: match_by keypoints, predict_displacement False. Detections are dropped if their average keypoint likelihood is below 0.5.
+No valid CUDA, ROCM, or MPS installation found: using OpenVINO backend with CPU. Does not work on macOS for RTMO models.
+Cannot run pose estimation in parallel with display_detection=true. Set it to false for faster pose estimation.
+Tracking is performed with sports2d.
+
+Found 2 video files in videos.
+Using cpu device with openvino backend.
+--> Output video saved to C:\Users\fifty\Documents\ArmMotion\pose\cam01_pose.mp4.
+--> Output video saved to C:\Users\fifty\Documents\ArmMotion\pose\cam02_pose.mp4.
+
+Pose estimation took 00h09m45s.
+
+
+---------------------------------------------------------------------
+Camera synchronization for , for all frames.
+On Tuesday 01. December 2026, 15:14:30
+Project directory: .
+---------------------------------------------------------------------
+
+Synchronizing...
+Selected keypoints: ['RWrist', 'RElbow', 'RShoulder']
+--> Camera #0: selected person #0 at time 0.00 ± 2.00 s
+--> Camera #1: selected person #0 at time 0.00 ± 2.00 s
+
+Keypoints used to compute the best synchronization offset: ['RWrist', 'RElbow', 'RShoulder'].
+These keypoints are filtered with a Butterworth filter (cut-off frequency: 6 Hz, order: 4).
+They are removed when their likelihood is below 0.4.
+
+
+--> Camera cam02 and cam01: 0 frames offset (0 on the selected section), correlation 0.87.
+Synchronization plots saved in C:\Users\fifty\Documents\ArmMotion\pose-sync.
+Synchronized json files saved in C:\Users\fifty\Documents\ArmMotion\pose-sync.
+
+Synchronization took 00h01m04s.
+
+
+---------------------------------------------------------------------
+Associating persons for , for all frames.
+On Tuesday 01. December 2026, 15:15:35
 Project directory: .
 ---------------------------------------------------------------------
 
 
 Single-person analysis selected.
 
---> Mean reprojection error for Neck point on all frames is 44.9 px, which roughly corresponds to 9.6 mm. 
---> In average, 0.19 cameras had to be excluded to reach the demanded 20 px error threshold after excluding points with likelihood below 0.3.
+--> Mean reprojection error for Neck point on all frames is nan px, which roughly corresponds to nan mm. 
+--> In average, 2.0 cameras had to be excluded to reach the demanded 20 px error threshold after excluding points with likelihood below 0.3.
+
+Tracked json files are stored in C:\Users\fifty\Documents\ArmMotion\pose-associated.
+
+Associating persons took 00h00m28s.
+
+
+---------------------------------------------------------------------
+Triangulation of 2D points for , for all frames.
+On Tuesday 01. December 2026, 15:16:03
+Project directory: .
+---------------------------------------------------------------------
+
+Triangulating in single-person mode.
+
+Person 0: Less than 10 valid frames in a row. Deleting person.
+
+---------------------------------------------------------------------
+Triangulation of 2D points for , for all frames.
+On Tuesday 01. December 2026, 15:16:55
+Project directory: .
+---------------------------------------------------------------------
+
+Triangulating in single-person mode.
+
+Person 0: Less than 10 valid frames in a row. Deleting person.
+
+---------------------------------------------------------------------
+Camera calibration
+On Tuesday 01. December 2026, 15:24:10
+Calibration directory: C:\Users\fifty\Documents\ArmMotion\calibration
+---------------------------------------------------------------------
+
+
+Preexisting calibration file found: 'C:\Users\fifty\Documents\ArmMotion\calibration\Calib_board.toml'.
+
+Retrieving intrinsic parameters from file. Set "overwrite_intrinsics" to true in Config.toml to recalculate them.
+
+Extrinsic parameters won't be calculated. Set "calculate_extrinsics" to true in Config.toml to calculate them.
+
+--> Residual (RMS) calibration errors for each camera are respectively [0.0, 0.0] px, 
+which corresponds to [0.0, 0.0] mm.
+
+Calibration file is stored at C:\Users\fifty\Documents\ArmMotion\calibration\Calib_board.toml.
+
+Calibration took 0.03 seconds.
+
+
+---------------------------------------------------------------------
+Pose estimation for , for all frames.
+On Tuesday 01. December 2026, 15:24:12
+Project directory: .
+---------------------------------------------------------------------
+
+Estimating pose...
+
+Using model HALPE_26 for Body_with_feet pose estimation in balanced mode.
+Persons detection is run every 4 frames (pose estimation is run for every frame). Tracking is done with sports2d: match_by keypoints, predict_displacement False. Detections are dropped if their average keypoint likelihood is below 0.5.
+No valid CUDA, ROCM, or MPS installation found: using OpenVINO backend with CPU. Does not work on macOS for RTMO models.
+Cannot run pose estimation in parallel with display_detection=true. Set it to false for faster pose estimation.
+Tracking is performed with sports2d.
+
+Found 2 video files in videos.
+Using cpu device with openvino backend.
+--> Output video saved to C:\Users\fifty\Documents\ArmMotion\pose\cam01_pose.mp4.
+--> Output video saved to C:\Users\fifty\Documents\ArmMotion\pose\cam02_pose.mp4.
+
+Pose estimation took 00h14m01s.
+
+
+---------------------------------------------------------------------
+Camera synchronization for , for all frames.
+On Tuesday 01. December 2026, 15:38:20
+Project directory: .
+---------------------------------------------------------------------
+
+Synchronizing...
+Selected keypoints: ['RWrist', 'RElbow', 'RShoulder']
+--> Camera #0: selected person #0 at time 0.00 ± 2.00 s
+--> Camera #1: selected person #0 at time 0.00 ± 2.00 s
+
+Keypoints used to compute the best synchronization offset: ['RWrist', 'RElbow', 'RShoulder'].
+These keypoints are filtered with a Butterworth filter (cut-off frequency: 6 Hz, order: 4).
+They are removed when their likelihood is below 0.4.
+
+
+--> Camera cam02 and cam01: 2 frames offset (2 on the selected section), correlation 0.89.
+Synchronization plots saved in C:\Users\fifty\Documents\ArmMotion\pose-sync.
+Synchronized json files saved in C:\Users\fifty\Documents\ArmMotion\pose-sync.
+
+Synchronization took 00h01m18s.
+
+
+---------------------------------------------------------------------
+Associating persons for , for all frames.
+On Tuesday 01. December 2026, 15:39:38
+Project directory: .
+---------------------------------------------------------------------
+
+
+Single-person analysis selected.
+
+--> Mean reprojection error for Neck point on all frames is nan px, which roughly corresponds to nan mm. 
+--> In average, 2.0 cameras had to be excluded to reach the demanded 20 px error threshold after excluding points with likelihood below 0.3.
+
+Tracked json files are stored in C:\Users\fifty\Documents\ArmMotion\pose-associated.
+
+Associating persons took 00h00m47s.
+
+
+---------------------------------------------------------------------
+Triangulation of 2D points for , for all frames.
+On Tuesday 01. December 2026, 15:40:26
+Project directory: .
+---------------------------------------------------------------------
+
+Triangulating in single-person mode.
+
+Person 0: Less than 10 valid frames in a row. Deleting person.
+
+---------------------------------------------------------------------
+Camera calibration
+On Wednesday 02. December 2026, 17:55:22
+Calibration directory: C:\Users\fifty\Documents\ArmMotion\calibration
+---------------------------------------------------------------------
+
+
+Preexisting calibration file found: 'C:\Users\fifty\Documents\ArmMotion\calibration\Calib_board.toml'.
+
+Retrieving intrinsic parameters from file. Set "overwrite_intrinsics" to true in Config.toml to recalculate them.
+
+Calculating extrinsic parameters...
+
+Camera cam02_ext.jpg:
+cam02_ext.jpg: Corners not found: please label them by hand.
+
+---------------------------------------------------------------------
+Camera calibration
+On Wednesday 02. December 2026, 17:56:34
+Calibration directory: C:\Users\fifty\Documents\ArmMotion\calibration
+---------------------------------------------------------------------
+
+
+Preexisting calibration file found: 'C:\Users\fifty\Documents\ArmMotion\calibration\Calib_board.toml'.
+
+Retrieving intrinsic parameters from file. Set "overwrite_intrinsics" to true in Config.toml to recalculate them.
+
+Calculating extrinsic parameters...
+
+---------------------------------------------------------------------
+Camera calibration
+On Wednesday 02. December 2026, 17:58:32
+Calibration directory: C:\Users\fifty\Documents\ArmMotion\calibration
+---------------------------------------------------------------------
+
+
+Preexisting calibration file found: 'C:\Users\fifty\Documents\ArmMotion\calibration\Calib_board.toml'.
+
+Retrieving intrinsic parameters from file. Set "overwrite_intrinsics" to true in Config.toml to recalculate them.
+
+Calculating extrinsic parameters...
+
+---------------------------------------------------------------------
+Camera calibration
+On Wednesday 02. December 2026, 18:00:00
+Calibration directory: C:\Users\fifty\Documents\ArmMotion\calibration
+---------------------------------------------------------------------
+
+
+Preexisting calibration file found: 'C:\Users\fifty\Documents\ArmMotion\calibration\Calib_board.toml'.
+
+Retrieving intrinsic parameters from file. Set "overwrite_intrinsics" to true in Config.toml to recalculate them.
+
+Calculating extrinsic parameters...
+
+---------------------------------------------------------------------
+Camera calibration
+On Wednesday 02. December 2026, 18:01:56
+Calibration directory: C:\Users\fifty\Documents\ArmMotion\calibration
+---------------------------------------------------------------------
+
+
+Preexisting calibration file found: 'C:\Users\fifty\Documents\ArmMotion\calibration\Calib_board.toml'.
+
+Retrieving intrinsic parameters from file. Set "overwrite_intrinsics" to true in Config.toml to recalculate them.
+
+Calculating extrinsic parameters...
+
+---------------------------------------------------------------------
+Camera calibration
+On Wednesday 02. December 2026, 18:03:27
+Calibration directory: C:\Users\fifty\Documents\ArmMotion\calibration
+---------------------------------------------------------------------
+
+
+Calculating intrinsic parameters...
+
+Camera int_cam01_img:
+Corners were detected only on 4 images for camera int_cam01_img. Calibration of intrinsic parameters may not be accurate with fewer than 10 good images of the board.
+Intrinsics error: 2.512 px for each cameras.
+
+Camera int_cam02_img:
+Corners were detected only on 4 images for camera int_cam02_img. Calibration of intrinsic parameters may not be accurate with fewer than 10 good images of the board.
+Intrinsics error: 1.123 px for each cameras.
+
+Calculating extrinsic parameters...
+
+Camera cam01_ext.jpg:
+cam01_ext.jpg: Corners not found: please label them by hand.
+
+Camera cam02_ext.jpg:
+
+--> Residual (RMS) calibration errors for each camera are respectively [11.838, 3.089] px, 
+which corresponds to [8.462, 5.827] mm.
+
+Calibration file is stored at C:\Users\fifty\Documents\ArmMotion\calibration\Calib_board.toml.
+
+Calibration took 130.50 seconds.
+
+
+---------------------------------------------------------------------
+Pose estimation for , for all frames.
+On Wednesday 02. December 2026, 18:05:39
+Project directory: .
+---------------------------------------------------------------------
+
+Estimating pose...
+
+Using model HALPE_26 for Body_with_feet pose estimation in balanced mode.
+Persons detection is run every 4 frames (pose estimation is run for every frame). Tracking is done with sports2d: match_by keypoints, predict_displacement False. Detections are dropped if their average keypoint likelihood is below 0.5.
+No valid CUDA, ROCM, or MPS installation found: using OpenVINO backend with CPU. Does not work on macOS for RTMO models.
+Cannot run pose estimation in parallel with display_detection=true. Set it to false for faster pose estimation.
+Tracking is performed with sports2d.
+
+Found 2 video files in videos.
+Using cpu device with openvino backend.
+--> Output video saved to C:\Users\fifty\Documents\ArmMotion\pose\cam01_pose.mp4.
+
+---------------------------------------------------------------------
+Pose estimation for , for all frames.
+On Wednesday 02. December 2026, 18:12:23
+Project directory: .
+---------------------------------------------------------------------
+
+Estimating pose...
+
+Using model COCO_17 for Body pose estimation in balanced mode.
+Overwriting previous pose estimation. Set overwrite_pose to false in Config.toml if you want to keep the previous results.
+Persons detection is run every 4 frames (pose estimation is run for every frame). Tracking is done with sports2d: match_by keypoints, predict_displacement False. Detections are dropped if their average keypoint likelihood is below 0.5.
+No valid CUDA, ROCM, or MPS installation found: using OpenVINO backend with CPU. Does not work on macOS for RTMO models.
+Cannot run pose estimation in parallel with display_detection=true. Set it to false for faster pose estimation.
+Tracking is performed with sports2d.
+
+Found 2 video files in videos.
+Using cpu device with openvino backend.
+
+---------------------------------------------------------------------
+Pose estimation for , for all frames.
+On Wednesday 02. December 2026, 18:13:03
+Project directory: .
+---------------------------------------------------------------------
+
+Estimating pose...
+
+Using model COCO_17 for Body pose estimation in balanced mode.
+Persons detection is run every 4 frames (pose estimation is run for every frame). Tracking is done with sports2d: match_by keypoints, predict_displacement False. Detections are dropped if their average keypoint likelihood is below 0.5.
+No valid CUDA, ROCM, or MPS installation found: using OpenVINO backend with CPU. Does not work on macOS for RTMO models.
+Cannot run pose estimation in parallel with display_detection=true. Set it to false for faster pose estimation.
+Tracking is performed with sports2d.
+
+Found 2 video files in videos.
+Using cpu device with openvino backend.
+--> Output video saved to C:\Users\fifty\Documents\ArmMotion\pose\cam01_pose.mp4.
+--> Output video saved to C:\Users\fifty\Documents\ArmMotion\pose\cam02_pose.mp4.
+
+Pose estimation took 00h05m05s.
+
+
+---------------------------------------------------------------------
+Camera synchronization for , for all frames.
+On Wednesday 02. December 2026, 18:18:12
+Project directory: .
+---------------------------------------------------------------------
+
+Synchronizing...
+Selected keypoints: ['RWrist', 'RElbow', 'RShoulder']
+--> Camera #0: selected person #0 at time 0.00 ± 2.00 s
+--> Camera #1: selected person #0 at time 0.00 ± 2.00 s
+
+Keypoints used to compute the best synchronization offset: ['RWrist', 'RElbow', 'RShoulder'].
+These keypoints are filtered with a Butterworth filter (cut-off frequency: 6 Hz, order: 4).
+They are removed when their likelihood is below 0.4.
+
+
+--> Camera cam01 and cam02: -2 frames offset (-2 on the selected section), correlation 0.92.
+Synchronization plots saved in C:\Users\fifty\Documents\ArmMotion\pose-sync.
+Synchronized json files saved in C:\Users\fifty\Documents\ArmMotion\pose-sync.
+
+Synchronization took 00h00m51s.
+
+
+---------------------------------------------------------------------
+Associating persons for , for all frames.
+On Wednesday 02. December 2026, 18:19:04
+Project directory: .
+---------------------------------------------------------------------
+
+
+Single-person analysis selected.
+Neck not found in COCO_17, consider editing tracked_keypoint in Config.toml. Tracking Nose instead.
+
+--> Mean reprojection error for Neck point on all frames is 288.0 px, which roughly corresponds to 205.9 mm. 
+--> In average, 0.21 cameras had to be excluded to reach the demanded 20 px error threshold after excluding points with likelihood below 0.3.
+
+Tracked json files are stored in C:\Users\fifty\Documents\ArmMotion\pose-associated.
+
+Associating persons took 00h00m22s.
+
+
+---------------------------------------------------------------------
+Triangulation of 2D points for , for all frames.
+On Wednesday 02. December 2026, 18:19:27
+Project directory: .
+---------------------------------------------------------------------
+
+Triangulating in single-person mode.
+
+Person 0: Less than 10 valid frames in a row. Deleting person.
+
+---------------------------------------------------------------------
+Camera calibration
+On Thursday 03. December 2026, 12:56:13
+Calibration directory: C:\Users\fifty\Documents\ArmMotion\calibration
+---------------------------------------------------------------------
+
+
+Preexisting calibration file found: 'C:\Users\fifty\Documents\ArmMotion\calibration\Calib_board.toml'.
+
+Retrieving intrinsic parameters from file. Set "overwrite_intrinsics" to true in Config.toml to recalculate them.
+
+Calculating extrinsic parameters...
+
+Camera cam01_ext.jpg:
+
+Camera cam02_ext.jpg:
+cam02_ext.jpg: Corners not found: please label them by hand.
+
+---------------------------------------------------------------------
+Camera calibration
+On Thursday 03. December 2026, 12:56:25
+Calibration directory: C:\Users\fifty\Documents\ArmMotion\calibration
+---------------------------------------------------------------------
+
+
+Preexisting calibration file found: 'C:\Users\fifty\Documents\ArmMotion\calibration\Calib_board.toml'.
+
+Retrieving intrinsic parameters from file. Set "overwrite_intrinsics" to true in Config.toml to recalculate them.
+
+Calculating extrinsic parameters...
+
+Camera cam01_ext.jpg:
+cam01_ext.jpg: Corners not found: please label them by hand.
+
+Camera cam02_ext.jpg:
+cam02_ext.jpg: Corners not found: please label them by hand.
+
+--> Residual (RMS) calibration errors for each camera are respectively [19.456, 1.94] px, 
+which corresponds to [7.356, 2.835] mm.
+
+Calibration file is stored at C:\Users\fifty\Documents\ArmMotion\calibration\Calib_board.toml.
+
+Calibration took 396.73 seconds.
+
+
+---------------------------------------------------------------------
+Pose estimation for , for all frames.
+On Thursday 03. December 2026, 13:03:03
+Project directory: .
+---------------------------------------------------------------------
+
+Estimating pose...
+
+Using model COCO_17 for Body pose estimation in balanced mode.
+Persons detection is run every 4 frames (pose estimation is run for every frame). Tracking is done with sports2d: match_by keypoints, predict_displacement False. Detections are dropped if their average keypoint likelihood is below 0.5.
+No valid CUDA, ROCM, or MPS installation found: using OpenVINO backend with CPU. Does not work on macOS for RTMO models.
+Cannot run pose estimation in parallel with display_detection=true. Set it to false for faster pose estimation.
+Tracking is performed with sports2d.
+
+Found 2 video files in videos.
+Using cpu device with openvino backend.
+--> Output video saved to C:\Users\fifty\Documents\ArmMotion\pose\cam01_pose.mp4.
+--> Output video saved to C:\Users\fifty\Documents\ArmMotion\pose\cam02_pose.mp4.
+
+Pose estimation took 00h05m11s.
+
+
+---------------------------------------------------------------------
+Camera synchronization for , for all frames.
+On Thursday 03. December 2026, 13:08:17
+Project directory: .
+---------------------------------------------------------------------
+
+Synchronizing...
+Selected keypoints: ['RShoulder', 'RElbow', 'RWrist']
+--> Camera #0: selected person #0 at time 0.00 ± 2.00 s
+--> Camera #1: selected person #0 at time 0.00 ± 2.00 s
+
+Keypoints used to compute the best synchronization offset: ['RShoulder', 'RElbow', 'RWrist'].
+These keypoints are filtered with a Butterworth filter (cut-off frequency: 6 Hz, order: 4).
+They are removed when their likelihood is below 0.4.
+
+
+--> Camera cam02 and cam01: 8 frames offset (8 on the selected section), correlation 0.82.
+Synchronization plots saved in C:\Users\fifty\Documents\ArmMotion\pose-sync.
+Synchronized json files saved in C:\Users\fifty\Documents\ArmMotion\pose-sync.
+
+Synchronization took 00h00m38s.
+
+
+---------------------------------------------------------------------
+Associating persons for , for all frames.
+On Thursday 03. December 2026, 13:08:55
+Project directory: .
+---------------------------------------------------------------------
+
+
+Single-person analysis selected.
+Neck not found in COCO_17, consider editing tracked_keypoint in Config.toml. Tracking Nose instead.
+
+--> Mean reprojection error for Neck point on all frames is 842.6 px, which roughly corresponds to 318.6 mm. 
+--> In average, 0.01 cameras had to be excluded to reach the demanded 20 px error threshold after excluding points with likelihood below 0.3.
+
+Tracked json files are stored in C:\Users\fifty\Documents\ArmMotion\pose-associated.
+
+Associating persons took 00h00m10s.
+
+
+---------------------------------------------------------------------
+Triangulation of 2D points for , for all frames.
+On Thursday 03. December 2026, 13:09:06
+Project directory: .
+---------------------------------------------------------------------
+
+Triangulating in single-person mode.
+
+Mean reprojection error for RHip is 14.0 px (~ 0.005 m), reached with 0.0 excluded cameras. 
+  Frames 52 to 76, 82 to 132, 226 to 301, 304 to 400, 472 to 549, 565 to 637, 643 to 724 were not interpolated.
+Mean reprojection error for RKnee is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 52 to 724 were not interpolated.
+Mean reprojection error for RAnkle is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 52 to 724 were not interpolated.
+Mean reprojection error for LHip is 14.2 px (~ 0.005 m), reached with 0.0 excluded cameras. 
+  Frames 52 to 76, 88 to 122, 146 to 221, 229 to 253, 255 to 398, 406 to 430, 487 to 547, 551 to 594, 607 to 641, 643 to 718 were not interpolated.
+Mean reprojection error for LKnee is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 52 to 724 were not interpolated.
+Mean reprojection error for LAnkle is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 52 to 724 were not interpolated.
+Mean reprojection error for Nose is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 52 to 724 were not interpolated.
+Mean reprojection error for RShoulder is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 52 to 724 were not interpolated.
+Mean reprojection error for RElbow is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 52 to 724 were not interpolated.
+Mean reprojection error for RWrist is 9.6 px (~ 0.004 m), reached with 0.0 excluded cameras. 
+  Frames 52 to 277, 287 to 513, 536 to 603, 627 to 724 were not interpolated.
+Mean reprojection error for LShoulder is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 52 to 724 were not interpolated.
+Mean reprojection error for LElbow is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 52 to 724 were not interpolated.
+Mean reprojection error for LWrist is 12.9 px (~ 0.005 m), reached with 0.0 excluded cameras. 
+  Frames 52 to 253, 255 to 645 were not interpolated.
+
+--> Mean reprojection error for all points on frames 51 to 776 is 13.0 px, which roughly corresponds to 4.9 mm. 
+Cameras were excluded if likelihood was below 0.3 and if the reprojection error was above 15 px.
+Gaps were interpolated with linear method if smaller than 20 frames. Larger gaps were filled with the last valid value.
+In average, 0.0 cameras had to be excluded to reach these thresholds.
+
+Some frames could not be correctly triangulated: trial trimmed between frames [51, 776].
+You might need to tweak the triangulation parameters in Config.toml (for example, try increasing "reproj_error_threshold_triangulation").
+Camera int_cam02_img was excluded 0% of the time, and Camera int_cam01_img: 0%.
+3D coordinates are stored at C:\Users\fifty\Documents\ArmMotion\pose-3d\ArmMotion_51-775.trc.
+
+
+
+All trc files have been converted to c3d.
+Limb swapping was not handled.
+Lens distortions were not taken into account.
+
+Triangulation took 00h00m10s.
+
+
+---------------------------------------------------------------------
+Filtering 3D coordinates for , for all frames.
+On Thursday 03. December 2026, 13:09:16
+Project directory: .
+---------------------------------------------------------------------
+
+
+Filtering 3D trc data for person 0...
+--> Outliers rejected with a Hampel filter.
+--> Filter type: Butterworth low-pass. Order 4, Cut-off frequency 6 Hz.
+Filtered 3D .trc coordinates are stored at C:\Users\fifty\Documents\ArmMotion\pose-3d\ArmMotion_51-775_filt_butterworth.trc.
+All filtered trc files have been converted to c3d.
+Filtering plots are saved in C:\Users\fifty\Documents\ArmMotion\pose-3d\filtering_plots_ik.
+
+
+
+---------------------------------------------------------------------
+Augmentation process for , for all frames.
+On Thursday 03. December 2026, 13:09:45
+Project directory: .
+---------------------------------------------------------------------
+
+The Heel marker is missing from your model. Considering Foot to Heel size as 10 cm.
+The Head marker is missing from your model. Considering Neck to Head size as 1.33 times Neck to MidShoulder size.
+Subject height automatically calculated for ArmMotion_51-775_filt_butterworth.trc: 1.65 m
+
+
+Using Stanford LSTM v0.3 augmenter model. Feet are NOT vertically offset to be at floor level.
+v0.3_lower marker augmentation requires ['RBigToe', 'LSmallToe', 'RHeel', 'RSmallToe', 'LBigToe', 'LHeel'] markers and they are not present in the TRC file. Skipping.
+Running v0.3_upper marker augmentation.
+Augmented marker coordinates are stored at C:\Users\fifty\Documents\ArmMotion\pose-3d\ArmMotion_51-775_filt_butterworth_LSTM.trc.
+Augmented trc files have been converted to c3d.
+
+Marker augmentation took 00h00m00s.
+
+
+---------------------------------------------------------------------
+OpenSim scaling and inverse kinematics for , for all frames.
+On Thursday 03. December 2026, 13:09:47
+Project directory: .
+---------------------------------------------------------------------
+
+The Heel marker is missing from your model. Considering Foot to Heel size as 10 cm.
+The Head marker is missing from your model. Considering Neck to Head size as 1.33 times Neck to MidShoulder size.
+Subject height automatically calculated for ArmMotion_51-775_filt_butterworth_LSTM.trc: 1.65 m
+Subject mass: 70.0 kg
+
+Scaling TRC file: C:\Users\fifty\Documents\ArmMotion\pose-3d\ArmMotion_51-775_filt_butterworth_LSTM.trc...
+	Done. Scaled model saved to C:\Users\fifty\Documents\ArmMotion\kinematics\ArmMotion_51-775_filt_butterworth_LSTM_scaled.osim
+
+Running inverse kinematics...
+Running inverse kinematics on C:\Users\fifty\Documents\ArmMotion\pose-3d\ArmMotion_51-775_filt_butterworth_LSTM.trc
+	Done. Joint angle data saved to C:\Users\fifty\Documents\ArmMotion\kinematics\ArmMotion_51-775_filt_butterworth_LSTM.mot
+
+OpenSim logs saved to C:\Users\fifty\Documents\ArmMotion\kinematics\opensim_logs.txt.
+
+OpenSim scaling and inverse kinematics took 00h00m18s.
+
+
+---------------------------------------------------------------------
+Pose estimation for , for all frames.
+On Thursday 03. December 2026, 13:11:59
+Project directory: .
+---------------------------------------------------------------------
+
+Estimating pose...
+
+Using model HALPE_26 for Body_with_feet pose estimation in balanced mode.
+Persons detection is run every 4 frames (pose estimation is run for every frame). Tracking is done with sports2d: match_by keypoints, predict_displacement False. Detections are dropped if their average keypoint likelihood is below 0.5.
+No valid CUDA, ROCM, or MPS installation found: using OpenVINO backend with CPU. Does not work on macOS for RTMO models.
+Cannot run pose estimation in parallel with display_detection=true. Set it to false for faster pose estimation.
+Tracking is performed with sports2d.
+
+Found 2 video files in videos.
+Using cpu device with openvino backend.
+--> Output video saved to C:\Users\fifty\Documents\ArmMotion\pose\cam01_pose.mp4.
+--> Output video saved to C:\Users\fifty\Documents\ArmMotion\pose\cam02_pose.mp4.
+
+Pose estimation took 00h02m26s.
+
+
+---------------------------------------------------------------------
+Camera synchronization for , for all frames.
+On Thursday 03. December 2026, 13:14:26
+Project directory: .
+---------------------------------------------------------------------
+
+Synchronizing...
+Selected keypoints: ['Hip', 'RHip', 'RKnee', 'RAnkle', 'RBigToe', 'RSmallToe', 'RHeel', 'LHip', 'LKnee', 'LAnkle', 'LBigToe', 'LSmallToe', 'LHeel', 'Neck', 'Head', 'Nose', 'RShoulder', 'RElbow', 'RWrist', 'LShoulder', 'LElbow', 'LWrist']
+--> Camera #0: selected person #0 at time 0.00 ± 2.00 s
+--> Camera #1: selected person #0 at time 0.00 ± 2.00 s
+
+Keypoints used to compute the best synchronization offset: ['Hip', 'RHip', 'RKnee', 'RAnkle', 'RBigToe', 'RSmallToe', 'RHeel', 'LHip', 'LKnee', 'LAnkle', 'LBigToe', 'LSmallToe', 'LHeel', 'Neck', 'Head', 'Nose', 'RShoulder', 'RElbow', 'RWrist', 'LShoulder', 'LElbow', 'LWrist'].
+These keypoints are filtered with a Butterworth filter (cut-off frequency: 6 Hz, order: 4).
+They are removed when their likelihood is below 0.4.
+
+
+--> Camera cam02 and cam01: 13 frames offset (13 on the selected section), correlation 0.63.
+Synchronization plots saved in C:\Users\fifty\Documents\ArmMotion\pose-sync.
+Synchronized json files saved in C:\Users\fifty\Documents\ArmMotion\pose-sync.
+
+Synchronization took 00h00m39s.
+
+
+---------------------------------------------------------------------
+Associating persons for , for all frames.
+On Thursday 03. December 2026, 13:15:05
+Project directory: .
+---------------------------------------------------------------------
+
+
+Single-person analysis selected.
+
+--> Mean reprojection error for Neck point on all frames is 395.8 px, which roughly corresponds to 149.7 mm. 
+--> In average, 0.0 cameras had to be excluded to reach the demanded 20 px error threshold after excluding points with likelihood below 0.3.
+
+Tracked json files are stored in C:\Users\fifty\Documents\ArmMotion\pose-associated.
+
+Associating persons took 00h00m10s.
+
+
+---------------------------------------------------------------------
+Triangulation of 2D points for , for all frames.
+On Thursday 03. December 2026, 13:15:15
+Project directory: .
+---------------------------------------------------------------------
+
+Triangulating in single-person mode.
+
+Mean reprojection error for Hip is 13.8 px (~ 0.005 m), reached with 0.0 excluded cameras. 
+  Frames 48 to 249, 251 to 382, 395 to 649, 651 to 695 were not interpolated.
+Mean reprojection error for RHip is 13.8 px (~ 0.005 m), reached with 0.0 excluded cameras. 
+  Frames 48 to 119, 245 to 313, 343 to 382, 447 to 470, 504 to 559, 561 to 602, 617 to 661, 663 to 695 were not interpolated.
+Mean reprojection error for RKnee is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 48 to 695 were not interpolated.
+Mean reprojection error for RAnkle is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 48 to 695 were not interpolated.
+Mean reprojection error for RBigToe is nan px (~ nan m), reached with 2.0 excluded cameras. 
+  Frames 48 to 695 were not interpolated.
+Mean reprojection error for RSmallToe is nan px (~ nan m), reached with 2.0 excluded cameras. 
+  Frames 48 to 695 were not interpolated.
+Mean reprojection error for RHeel is nan px (~ nan m), reached with 0.05 excluded cameras. 
+  Frames 48 to 695 were not interpolated.
+Mean reprojection error for LHip is 14.0 px (~ 0.005 m), reached with 0.0 excluded cameras. 
+  Frames 48 to 221, 223 to 382, 409 to 461, 463 to 695 were not interpolated.
+Mean reprojection error for LKnee is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 48 to 695 were not interpolated.
+Mean reprojection error for LAnkle is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 48 to 695 were not interpolated.
+Mean reprojection error for LBigToe is nan px (~ nan m), reached with 0.18 excluded cameras. 
+  Frames 48 to 695 were not interpolated.
+Mean reprojection error for LSmallToe is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 48 to 695 were not interpolated.
+Mean reprojection error for LHeel is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 48 to 695 were not interpolated.
+Mean reprojection error for Neck is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 48 to 695 were not interpolated.
+Mean reprojection error for Head is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 48 to 695 were not interpolated.
+Mean reprojection error for Nose is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 48 to 695 were not interpolated.
+Mean reprojection error for RShoulder is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 48 to 695 were not interpolated.
+Mean reprojection error for RElbow is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 48 to 695 were not interpolated.
+Mean reprojection error for RWrist is 8.8 px (~ 0.003 m), reached with 0.0 excluded cameras. 
+  Frames 48 to 277, 292 to 505, 527 to 607, 634 to 695 were not interpolated.
+Mean reprojection error for LShoulder is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 48 to 695 were not interpolated.
+Mean reprojection error for LElbow is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 48 to 695 were not interpolated.
+Mean reprojection error for LWrist is 12.7 px (~ 0.005 m), reached with 0.0 excluded cameras. 
+  Frames 48 to 615, 617 to 653 were not interpolated.
+
+--> Mean reprojection error for all points on frames 47 to 743 is 12.2 px, which roughly corresponds to 4.6 mm. 
+Cameras were excluded if likelihood was below 0.3 and if the reprojection error was above 15 px.
+Gaps were interpolated with linear method if smaller than 20 frames. Larger gaps were filled with the last valid value.
+In average, 0.19 cameras had to be excluded to reach these thresholds.
+
+Some frames could not be correctly triangulated: trial trimmed between frames [47, 743].
+You might need to tweak the triangulation parameters in Config.toml (for example, try increasing "reproj_error_threshold_triangulation").
+Camera int_cam02_img was excluded 10% of the time, and Camera int_cam01_img: 10%.
+3D coordinates are stored at C:\Users\fifty\Documents\ArmMotion\pose-3d\ArmMotion_47-742.trc.
+
+
+
+All trc files have been converted to c3d.
+Limb swapping was not handled.
+Lens distortions were not taken into account.
+
+Triangulation took 00h00m11s.
+
+
+---------------------------------------------------------------------
+Filtering 3D coordinates for , for all frames.
+On Thursday 03. December 2026, 13:15:27
+Project directory: .
+---------------------------------------------------------------------
+
+
+Filtering 3D trc data for person 0...
+--> Outliers rejected with a Hampel filter.
+--> Filter type: Butterworth low-pass. Order 4, Cut-off frequency 6 Hz.
+Filtered 3D .trc coordinates are stored at C:\Users\fifty\Documents\ArmMotion\pose-3d\ArmMotion_47-742_filt_butterworth.trc.
+All filtered trc files have been converted to c3d.
+Filtering plots are saved in C:\Users\fifty\Documents\ArmMotion\pose-3d\filtering_plots_ik.
+
+
+
+---------------------------------------------------------------------
+Augmentation process for , for all frames.
+On Thursday 03. December 2026, 13:15:53
+Project directory: .
+---------------------------------------------------------------------
+
+Subject height automatically calculated for ArmMotion_47-742_filt_butterworth.trc: 1.52 m
+
+
+Using Stanford LSTM v0.3 augmenter model. Feet are NOT vertically offset to be at floor level.
+Running v0.3_lower marker augmentation.
+Running v0.3_upper marker augmentation.
+Augmented marker coordinates are stored at C:\Users\fifty\Documents\ArmMotion\pose-3d\ArmMotion_47-742_filt_butterworth_LSTM.trc.
+Augmented trc files have been converted to c3d.
+
+Marker augmentation took 00h00m00s.
+
+
+---------------------------------------------------------------------
+OpenSim scaling and inverse kinematics for , for all frames.
+On Thursday 03. December 2026, 13:15:54
+Project directory: .
+---------------------------------------------------------------------
+
+Subject height automatically calculated for ArmMotion_47-742_filt_butterworth_LSTM.trc: 1.52 m
+Subject mass: 70.0 kg
+
+Scaling TRC file: C:\Users\fifty\Documents\ArmMotion\pose-3d\ArmMotion_47-742_filt_butterworth_LSTM.trc...
+	Done. Scaled model saved to C:\Users\fifty\Documents\ArmMotion\kinematics\ArmMotion_47-742_filt_butterworth_LSTM_scaled.osim
+
+Running inverse kinematics...
+Running inverse kinematics on C:\Users\fifty\Documents\ArmMotion\pose-3d\ArmMotion_47-742_filt_butterworth_LSTM.trc
+	Done. Joint angle data saved to C:\Users\fifty\Documents\ArmMotion\kinematics\ArmMotion_47-742_filt_butterworth_LSTM.mot
+
+OpenSim logs saved to C:\Users\fifty\Documents\ArmMotion\kinematics\opensim_logs.txt.
+
+OpenSim scaling and inverse kinematics took 00h00m14s.
+
+
+---------------------------------------------------------------------
+Camera calibration
+On Thursday 03. December 2026, 15:24:48
+Calibration directory: C:\Users\fifty\Documents\ArmMotion\calibration
+---------------------------------------------------------------------
+
+
+Preexisting calibration file found: 'C:\Users\fifty\Documents\ArmMotion\calibration\Calib_board.toml'.
+
+Retrieving intrinsic parameters from file. Set "overwrite_intrinsics" to true in Config.toml to recalculate them.
+
+Calculating extrinsic parameters...
+
+Camera cam01_ext.jpg:
+cam01_ext.jpg: Corners not found: please label them by hand.
+
+Camera cam02_ext.jpg:
+cam02_ext.jpg: Corners not found: please label them by hand.
+
+--> Residual (RMS) calibration errors for each camera are respectively [19.747, 1.986] px, 
+which corresponds to [12.793, 2.611] mm.
+
+Calibration file is stored at C:\Users\fifty\Documents\ArmMotion\calibration\Calib_board.toml.
+
+Calibration took 162.27 seconds.
+
+
+---------------------------------------------------------------------
+Pose estimation for , for all frames.
+On Thursday 03. December 2026, 15:27:31
+Project directory: .
+---------------------------------------------------------------------
+
+Estimating pose...
+
+Using model HALPE_26 for Body_with_feet pose estimation in balanced mode.
+Persons detection is run every 4 frames (pose estimation is run for every frame). Tracking is done with sports2d: match_by keypoints, predict_displacement False. Detections are dropped if their average keypoint likelihood is below 0.5.
+No valid CUDA, ROCM, or MPS installation found: using OpenVINO backend with CPU. Does not work on macOS for RTMO models.
+Cannot run pose estimation in parallel with display_detection=true. Set it to false for faster pose estimation.
+Tracking is performed with sports2d.
+
+Found 1 video files in videos.
+Using cpu device with openvino backend.
+
+---------------------------------------------------------------------
+Camera calibration
+On Thursday 03. December 2026, 15:28:39
+Calibration directory: C:\Users\fifty\Documents\ArmMotion\calibration
+---------------------------------------------------------------------
+
+
+Preexisting calibration file found: 'C:\Users\fifty\Documents\ArmMotion\calibration\Calib_board.toml'.
+
+Retrieving intrinsic parameters from file. Set "overwrite_intrinsics" to true in Config.toml to recalculate them.
+
+Calculating extrinsic parameters...
+
+Camera cam01_ext.jpg:
+
+Camera cam02_ext.jpg:
+
+--> Residual (RMS) calibration errors for each camera are respectively [19.747, 1.986] px, 
+which corresponds to [12.793, 2.611] mm.
+
+Calibration file is stored at C:\Users\fifty\Documents\ArmMotion\calibration\Calib_board.toml.
+
+Calibration took 7.45 seconds.
+
+
+---------------------------------------------------------------------
+Pose estimation for , for all frames.
+On Thursday 03. December 2026, 15:28:47
+Project directory: .
+---------------------------------------------------------------------
+
+Estimating pose...
+
+Using model HALPE_26 for Body_with_feet pose estimation in balanced mode.
+Persons detection is run every 4 frames (pose estimation is run for every frame). Tracking is done with sports2d: match_by keypoints, predict_displacement False. Detections are dropped if their average keypoint likelihood is below 0.5.
+No valid CUDA, ROCM, or MPS installation found: using OpenVINO backend with CPU. Does not work on macOS for RTMO models.
+Cannot run pose estimation in parallel with display_detection=true. Set it to false for faster pose estimation.
+Tracking is performed with sports2d.
+
+Found 2 video files in videos.
+Using cpu device with openvino backend.
+--> Output video saved to C:\Users\fifty\Documents\ArmMotion\pose\cam01_pose.mp4.
+--> Output video saved to C:\Users\fifty\Documents\ArmMotion\pose\cam02_pose.mp4.
+
+Pose estimation took 00h06m25s.
+
+
+---------------------------------------------------------------------
+Camera synchronization for , for all frames.
+On Thursday 03. December 2026, 15:35:13
+Project directory: .
+---------------------------------------------------------------------
+
+Synchronizing...
+Selected keypoints: ['RWrist', 'RElbow', 'RShoulder']
+--> Camera #0: selected person #0 at time 0.00 ± 2.00 s
+--> Camera #1: selected person #0 at time 0.00 ± 2.00 s
+
+Keypoints used to compute the best synchronization offset: ['RWrist', 'RElbow', 'RShoulder'].
+These keypoints are filtered with a Butterworth filter (cut-off frequency: 6 Hz, order: 4).
+They are removed when their likelihood is below 0.4.
+
+
+--> Camera cam02 and cam01: 0 frames offset (0 on the selected section), correlation 0.92.
+Synchronization plots saved in C:\Users\fifty\Documents\ArmMotion\pose-sync.
+Synchronized json files saved in C:\Users\fifty\Documents\ArmMotion\pose-sync.
+
+Synchronization took 00h00m51s.
+
+
+---------------------------------------------------------------------
+Associating persons for , for all frames.
+On Thursday 03. December 2026, 15:36:05
+Project directory: .
+---------------------------------------------------------------------
+
+
+Single-person analysis selected.
+
+--> Mean reprojection error for Neck point on all frames is 354.2 px, which roughly corresponds to 229.5 mm. 
+--> In average, 0.01 cameras had to be excluded to reach the demanded 20 px error threshold after excluding points with likelihood below 0.3.
+
+Tracked json files are stored in C:\Users\fifty\Documents\ArmMotion\pose-associated.
+
+Associating persons took 00h00m22s.
+
+
+---------------------------------------------------------------------
+Triangulation of 2D points for , for all frames.
+On Thursday 03. December 2026, 15:36:27
+Project directory: .
+---------------------------------------------------------------------
+
+Triangulating in single-person mode.
+
+Person 0: Less than 10 valid frames in a row. Deleting person.
+
+---------------------------------------------------------------------
+Triangulation of 2D points for , for all frames.
+On Thursday 03. December 2026, 15:37:32
+Project directory: .
+---------------------------------------------------------------------
+
+Triangulating in single-person mode.
+
+Person 0: Less than 10 valid frames in a row. Deleting person.
+
+---------------------------------------------------------------------
+Triangulation of 2D points for , for all frames.
+On Thursday 03. December 2026, 15:39:11
+Project directory: .
+---------------------------------------------------------------------
+
+Triangulating in single-person mode.
+
+Person 0: Less than 10 valid frames in a row. Deleting person.
+
+---------------------------------------------------------------------
+Triangulation of 2D points for , for all frames.
+On Thursday 03. December 2026, 15:40:11
+Project directory: .
+---------------------------------------------------------------------
+
+Triangulating in single-person mode.
+
+Person 0: Less than 10 valid frames in a row. Deleting person.
+
+---------------------------------------------------------------------
+Triangulation of 2D points for , for all frames.
+On Thursday 03. December 2026, 15:43:43
+Project directory: .
+---------------------------------------------------------------------
+
+Triangulating in single-person mode.
+
+Person 0: Less than 10 valid frames in a row. Deleting person.
+
+---------------------------------------------------------------------
+Triangulation of 2D points for , for all frames.
+On Thursday 03. December 2026, 15:45:55
+Project directory: .
+---------------------------------------------------------------------
+
+Triangulating in single-person mode.
+
+Person 0: Less than 10 valid frames in a row. Deleting person.
+
+---------------------------------------------------------------------
+Camera calibration
+On Thursday 03. December 2026, 16:20:00
+Calibration directory: C:\Users\fifty\Documents\ArmMotion\calibration
+---------------------------------------------------------------------
+
+
+Preexisting calibration file found: 'C:\Users\fifty\Documents\ArmMotion\calibration\Calib_board.toml'.
+
+Retrieving intrinsic parameters from file. Set "overwrite_intrinsics" to true in Config.toml to recalculate them.
+
+Calculating extrinsic parameters...
+
+Camera cam02_ext.jpg:
+cam02_ext.jpg: Corners not found: please label them by hand.
+
+---------------------------------------------------------------------
+Camera calibration
+On Thursday 03. December 2026, 16:22:05
+Calibration directory: C:\Users\fifty\Documents\ArmMotion\calibration
+---------------------------------------------------------------------
+
+
+Preexisting calibration file found: 'C:\Users\fifty\Documents\ArmMotion\calibration\Calib_board.toml'.
+
+Retrieving intrinsic parameters from file. Set "overwrite_intrinsics" to true in Config.toml to recalculate them.
+
+Calculating extrinsic parameters...
+
+Camera cam01_ext.jpg:
+cam01_ext.jpg: Corners not found: please label them by hand.
+
+Camera cam02_ext.jpg:
+cam02_ext.jpg: Corners not found: please label them by hand.
+
+--> Residual (RMS) calibration errors for each camera are respectively [4.077, 2.645] px, 
+which corresponds to [3.161, 3.479] mm.
+
+Calibration file is stored at C:\Users\fifty\Documents\ArmMotion\calibration\Calib_board.toml.
+
+Calibration took 144.84 seconds.
+
+
+---------------------------------------------------------------------
+Pose estimation for , for all frames.
+On Thursday 03. December 2026, 16:24:30
+Project directory: .
+---------------------------------------------------------------------
+
+Estimating pose...
+
+Using model HALPE_26 for Body_with_feet pose estimation in balanced mode.
+Persons detection is run every 4 frames (pose estimation is run for every frame). Tracking is done with sports2d: match_by keypoints, predict_displacement False. Detections are dropped if their average keypoint likelihood is below 0.5.
+No valid CUDA, ROCM, or MPS installation found: using OpenVINO backend with CPU. Does not work on macOS for RTMO models.
+Cannot run pose estimation in parallel with display_detection=true. Set it to false for faster pose estimation.
+Tracking is performed with sports2d.
+
+Found 2 video files in videos.
+Using cpu device with openvino backend.
+--> Output video saved to C:\Users\fifty\Documents\ArmMotion\pose\cam01_pose.mp4.
+--> Output video saved to C:\Users\fifty\Documents\ArmMotion\pose\cam02_pose.mp4.
+
+Pose estimation took 00h03m21s.
+
+
+---------------------------------------------------------------------
+Camera synchronization for , for all frames.
+On Thursday 03. December 2026, 16:27:53
+Project directory: .
+---------------------------------------------------------------------
+
+Synchronizing...
+Selected keypoints: ['RWrist', 'RElbow', 'RShoulder']
+--> Camera #0: selected person #0 at time 0.00 ± 2.00 s
+--> Camera #1: selected person #0 at time 0.00 ± 2.00 s
+
+Keypoints used to compute the best synchronization offset: ['RWrist', 'RElbow', 'RShoulder'].
+These keypoints are filtered with a Butterworth filter (cut-off frequency: 6 Hz, order: 4).
+They are removed when their likelihood is below 0.4.
+
+
+--> Camera cam01 and cam02: -25 frames offset (-25 on the selected section), correlation 0.73.
+Synchronization plots saved in C:\Users\fifty\Documents\ArmMotion\pose-sync.
+Synchronized json files saved in C:\Users\fifty\Documents\ArmMotion\pose-sync.
+
+Synchronization took 00h00m51s.
+
+
+---------------------------------------------------------------------
+Associating persons for , for all frames.
+On Thursday 03. December 2026, 16:28:44
+Project directory: .
+---------------------------------------------------------------------
+
+
+Single-person analysis selected.
+
+--> Mean reprojection error for Neck point on all frames is 75.5 px, which roughly corresponds to 58.5 mm. 
+--> In average, 0.17 cameras had to be excluded to reach the demanded 20 px error threshold after excluding points with likelihood below 0.3.
+
+Tracked json files are stored in C:\Users\fifty\Documents\ArmMotion\pose-associated.
+
+Associating persons took 00h00m20s.
+
+
+---------------------------------------------------------------------
+Triangulation of 2D points for , for all frames.
+On Thursday 03. December 2026, 16:29:04
+Project directory: .
+---------------------------------------------------------------------
+
+Triangulating in single-person mode.
+
+Mean reprojection error for Hip is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 167 to 1032 were not interpolated.
+Mean reprojection error for RHip is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 167 to 1032 were not interpolated.
+Mean reprojection error for RKnee is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 167 to 1032 were not interpolated.
+Mean reprojection error for RAnkle is nan px (~ nan m), reached with 1.79 excluded cameras. 
+  Frames 167 to 1032 were not interpolated.
+Mean reprojection error for RBigToe is nan px (~ nan m), reached with 2.0 excluded cameras. 
+  Frames 167 to 1032 were not interpolated.
+Mean reprojection error for RSmallToe is nan px (~ nan m), reached with 2.0 excluded cameras. 
+  Frames 167 to 1032 were not interpolated.
+Mean reprojection error for RHeel is nan px (~ nan m), reached with 2.0 excluded cameras. 
+  Frames 167 to 1032 were not interpolated.
+Mean reprojection error for LHip is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 167 to 1032 were not interpolated.
+Mean reprojection error for LKnee is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 167 to 1032 were not interpolated.
+Mean reprojection error for LAnkle is nan px (~ nan m), reached with 1.78 excluded cameras. 
+  Frames 167 to 1032 were not interpolated.
+Mean reprojection error for LBigToe is nan px (~ nan m), reached with 2.0 excluded cameras. 
+  Frames 167 to 1032 were not interpolated.
+Mean reprojection error for LSmallToe is nan px (~ nan m), reached with 2.0 excluded cameras. 
+  Frames 167 to 1032 were not interpolated.
+Mean reprojection error for LHeel is nan px (~ nan m), reached with 1.98 excluded cameras. 
+  Frames 167 to 1032 were not interpolated.
+Mean reprojection error for Neck is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 167 to 1032 were not interpolated.
+Mean reprojection error for Head is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 167 to 1032 were not interpolated.
+Mean reprojection error for Nose is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 167 to 1032 were not interpolated.
+Mean reprojection error for RShoulder is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 167 to 1032 were not interpolated.
+Mean reprojection error for RElbow is 7.4 px (~ 0.006 m), reached with 0.0 excluded cameras. 
+  Frames 167 to 231, 240 to 318, 329 to 478, 492 to 567, 584 to 645, 651 to 672, 676 to 723, 747 to 864, 880 to 1002 were not interpolated.
+Mean reprojection error for RWrist is 7.6 px (~ 0.006 m), reached with 0.0 excluded cameras. 
+  Frames 187 to 227, 229 to 252, 256 to 308, 322 to 375, 396 to 464, 467 to 502, 506 to 561, 588 to 641, 644 to 677, 679 to 720, 722 to 748, 751 to 860, 863 to 884, 930 to 999, 1001 to 1032 were not interpolated.
+Mean reprojection error for LShoulder is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 167 to 1032 were not interpolated.
+Mean reprojection error for LElbow is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 167 to 1032 were not interpolated.
+Mean reprojection error for LWrist is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 167 to 1032 were not interpolated.
+
+--> Mean reprojection error for all points on frames 166 to 1199 is 7.4 px, which roughly corresponds to 5.7 mm. 
+Cameras were excluded if likelihood was below 0.3 and if the reprojection error was above 15 px.
+Gaps were interpolated with linear method if smaller than 20 frames. Larger gaps were filled with the last valid value.
+In average, 0.71 cameras had to be excluded to reach these thresholds.
+
+Some frames could not be correctly triangulated: trial trimmed between frames [166, 1199].
+You might need to tweak the triangulation parameters in Config.toml (for example, try increasing "reproj_error_threshold_triangulation").
+Camera int_cam02_img was excluded 35% of the time, and Camera int_cam01_img: 35%.
+3D coordinates are stored at C:\Users\fifty\Documents\ArmMotion\pose-3d\ArmMotion_166-1198.trc.
+
+
+
+All trc files have been converted to c3d.
+Limb swapping was not handled.
+Lens distortions were not taken into account.
+
+Triangulation took 00h00m20s.
+
+
+---------------------------------------------------------------------
+Filtering 3D coordinates for , for all frames.
+On Thursday 03. December 2026, 16:29:25
+Project directory: .
+---------------------------------------------------------------------
+
+
+Filtering 3D trc data for person 0...
+--> Outliers rejected with a Hampel filter.
+--> Filter type: Butterworth low-pass. Order 4, Cut-off frequency 6 Hz.
+Filtered 3D .trc coordinates are stored at C:\Users\fifty\Documents\ArmMotion\pose-3d\ArmMotion_166-1198_filt_butterworth.trc.
+All filtered trc files have been converted to c3d.
+Filtering plots are saved in C:\Users\fifty\Documents\ArmMotion\pose-3d\filtering_plots_ik.
+
+
+
+---------------------------------------------------------------------
+Augmentation process for , for all frames.
+On Thursday 03. December 2026, 16:29:44
+Project directory: .
+---------------------------------------------------------------------
+
+Subject height automatically calculated for ArmMotion_166-1198_filt_butterworth.trc: 0.0 m
+
+
+Using Stanford LSTM v0.3 augmenter model. Feet are NOT vertically offset to be at floor level.
+Running v0.3_lower marker augmentation.
+Running v0.3_upper marker augmentation.
+Augmented marker coordinates are stored at C:\Users\fifty\Documents\ArmMotion\pose-3d\ArmMotion_166-1198_filt_butterworth_LSTM.trc.
+Augmented trc files have been converted to c3d.
+
+Marker augmentation took 00h00m00s.
+
+
+---------------------------------------------------------------------
+OpenSim scaling and inverse kinematics for , for all frames.
+On Thursday 03. December 2026, 16:29:47
+Project directory: .
+---------------------------------------------------------------------
+
+Subject height automatically calculated for ArmMotion_166-1198_filt_butterworth_LSTM.trc: 0.0 m
+Subject mass: 70.0 kg
+
+Scaling TRC file: C:\Users\fifty\Documents\ArmMotion\pose-3d\ArmMotion_166-1198_filt_butterworth_LSTM.trc...
+Error during scaling for pose-3d\ArmMotion_166-1198_filt_butterworth_LSTM.trc: setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (24,) + inhomogeneous part..
+
+---------------------------------------------------------------------
+Camera calibration
+On Thursday 03. December 2026, 17:51:41
+Calibration directory: C:\Users\fifty\Documents\ArmMotion\calibration
+---------------------------------------------------------------------
+
+
+Preexisting calibration file found: 'C:\Users\fifty\Documents\ArmMotion\calibration\Calib_board.toml'.
+
+Retrieving intrinsic parameters from file. Set "overwrite_intrinsics" to true in Config.toml to recalculate them.
+
+Calculating extrinsic parameters...
+
+Camera cam01_ext.jpg:
+cam01_ext.jpg: Corners not found: please label them by hand.
+
+Camera cam02_ext.jpg:
+cam02_ext.jpg: Corners not found: please label them by hand.
+
+--> Residual (RMS) calibration errors for each camera are respectively [3.09, 2.757] px, 
+which corresponds to [2.268, 3.935] mm.
+
+Calibration file is stored at C:\Users\fifty\Documents\ArmMotion\calibration\Calib_board.toml.
+
+Calibration took 149.48 seconds.
+
+
+---------------------------------------------------------------------
+Pose estimation for , for all frames.
+On Thursday 03. December 2026, 17:54:11
+Project directory: .
+---------------------------------------------------------------------
+
+Estimating pose...
+
+Using model COCO_17 for Body pose estimation in balanced mode.
+Persons detection is run every 4 frames (pose estimation is run for every frame). Tracking is done with sports2d: match_by keypoints, predict_displacement False. Detections are dropped if their average keypoint likelihood is below 0.5.
+No valid CUDA, ROCM, or MPS installation found: using OpenVINO backend with CPU. Does not work on macOS for RTMO models.
+Cannot run pose estimation in parallel with display_detection=true. Set it to false for faster pose estimation.
+Tracking is performed with sports2d.
+
+Found 2 video files in videos.
+Using cpu device with openvino backend.
+--> Output video saved to C:\Users\fifty\Documents\ArmMotion\pose\cam01_pose.mp4.
+--> Output video saved to C:\Users\fifty\Documents\ArmMotion\pose\cam02_pose.mp4.
+
+Pose estimation took 00h05m57s.
+
+
+---------------------------------------------------------------------
+Camera synchronization for , for all frames.
+On Thursday 03. December 2026, 18:00:09
+Project directory: .
+---------------------------------------------------------------------
+
+Synchronizing...
+Selected keypoints: ['RWrist', 'RElbow', 'RShoulder']
+--> Camera #0: selected person #0 at time 0.00 ± 2.00 s
+--> Camera #1: selected person #0 at time 0.00 ± 2.00 s
+
+Keypoints used to compute the best synchronization offset: ['RWrist', 'RElbow', 'RShoulder'].
+These keypoints are filtered with a Butterworth filter (cut-off frequency: 6 Hz, order: 4).
+They are removed when their likelihood is below 0.4.
+
+
+--> Camera cam01 and cam02: 0 frames offset (0 on the selected section), correlation 0.93.
+Synchronization plots saved in C:\Users\fifty\Documents\ArmMotion\pose-sync.
+Synchronized json files saved in C:\Users\fifty\Documents\ArmMotion\pose-sync.
+
+Synchronization took 00h00m52s.
+
+
+---------------------------------------------------------------------
+Associating persons for , for all frames.
+On Thursday 03. December 2026, 18:01:02
+Project directory: .
+---------------------------------------------------------------------
+
+
+Single-person analysis selected.
+Neck not found in COCO_17, consider editing tracked_keypoint in Config.toml. Tracking Nose instead.
+
+--> Mean reprojection error for Neck point on all frames is 87.3 px, which roughly corresponds to 64.1 mm. 
+--> In average, 0.05 cameras had to be excluded to reach the demanded 20 px error threshold after excluding points with likelihood below 0.3.
 
 Tracked json files are stored in C:\Users\fifty\Documents\ArmMotion\pose-associated.
 
@@ -90,67 +2467,228 @@ Associating persons took 00h00m25s.
 
 ---------------------------------------------------------------------
 Triangulation of 2D points for , for all frames.
-On Thursday 05. November 2026, 14:17:22
+On Thursday 03. December 2026, 18:01:28
 Project directory: .
 ---------------------------------------------------------------------
 
 Triangulating in single-person mode.
 
-Mean reprojection error for Hip is nan px (~ nan m), reached with 0.17 excluded cameras. 
-  Frames 2 to 1288 were not interpolated.
-Mean reprojection error for RHip is nan px (~ nan m), reached with 0.17 excluded cameras. 
-  Frames 2 to 1288 were not interpolated.
-Mean reprojection error for RKnee is nan px (~ nan m), reached with 0.17 excluded cameras. 
-  Frames 2 to 1288 were not interpolated.
-Mean reprojection error for RAnkle is nan px (~ nan m), reached with 1.75 excluded cameras. 
-  Frames 2 to 1288 were not interpolated.
-Mean reprojection error for RBigToe is nan px (~ nan m), reached with 2.0 excluded cameras. 
-  Frames 2 to 1288 were not interpolated.
-Mean reprojection error for RSmallToe is nan px (~ nan m), reached with 2.0 excluded cameras. 
-  Frames 2 to 1288 were not interpolated.
-Mean reprojection error for RHeel is nan px (~ nan m), reached with 2.0 excluded cameras. 
-  Frames 2 to 1288 were not interpolated.
-Mean reprojection error for LHip is nan px (~ nan m), reached with 0.17 excluded cameras. 
-  Frames 2 to 1288 were not interpolated.
-Mean reprojection error for LKnee is nan px (~ nan m), reached with 0.17 excluded cameras. 
-  Frames 2 to 1288 were not interpolated.
-Mean reprojection error for LAnkle is nan px (~ nan m), reached with 1.82 excluded cameras. 
-  Frames 2 to 1288 were not interpolated.
-Mean reprojection error for LBigToe is nan px (~ nan m), reached with 2.0 excluded cameras. 
-  Frames 2 to 1288 were not interpolated.
-Mean reprojection error for LSmallToe is nan px (~ nan m), reached with 2.0 excluded cameras. 
-  Frames 2 to 1288 were not interpolated.
-Mean reprojection error for LHeel is nan px (~ nan m), reached with 1.99 excluded cameras. 
-  Frames 2 to 1288 were not interpolated.
-Mean reprojection error for Neck is nan px (~ nan m), reached with 0.17 excluded cameras. 
-  Frames 2 to 1288 were not interpolated.
-Mean reprojection error for Head is nan px (~ nan m), reached with 0.17 excluded cameras. 
-  Frames 2 to 1288 were not interpolated.
-Mean reprojection error for Nose is nan px (~ nan m), reached with 0.17 excluded cameras. 
-  Frames 2 to 1288 were not interpolated.
-Mean reprojection error for RShoulder is 7.1 px (~ 0.002 m), reached with 0.17 excluded cameras. 
-  Frames 675 to 742 were not interpolated.
-Mean reprojection error for RElbow is 8.1 px (~ 0.002 m), reached with 0.17 excluded cameras. 
-  Frames 39 to 63, 73 to 133, 150 to 416, 435 to 491, 500 to 586, 600 to 643, 753 to 1082, 1088 to 1112, 1134 to 1159, 1165 to 1251 were not interpolated.
-Mean reprojection error for RWrist is 7.9 px (~ 0.002 m), reached with 0.17 excluded cameras. 
-  Frames 1279 to 1288 were interpolated.
-  Frames 2 to 69, 71 to 140, 142 to 548, 574 to 610, 635 to 683, 721 to 752, 755 to 1086, 1088 to 1129, 1132 to 1250 were not interpolated.
-Mean reprojection error for LShoulder is nan px (~ nan m), reached with 0.17 excluded cameras. 
-  Frames 2 to 1288 were not interpolated.
-Mean reprojection error for LElbow is nan px (~ nan m), reached with 0.17 excluded cameras. 
-  Frames 2 to 1288 were not interpolated.
-Mean reprojection error for LWrist is 6.8 px (~ 0.001 m), reached with 0.17 excluded cameras. 
-  Frames 2 to 352, 354 to 817, 843 to 900, 902 to 1288 were not interpolated.
+Mean reprojection error for RHip is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for RKnee is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for RAnkle is 2.6 px (~ 0.002 m), reached with 0.0 excluded cameras. 
+  No frames needed to be interpolated.
+Mean reprojection error for LHip is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for LKnee is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for LAnkle is 2.6 px (~ 0.002 m), reached with 0.0 excluded cameras. 
+  No frames needed to be interpolated.
+Mean reprojection error for Nose is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for RShoulder is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for RElbow is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for RWrist is 8.4 px (~ 0.006 m), reached with 0.0 excluded cameras. 
+  Frames 2 to 707, 711 to 1021, 1030 to 1117, 1121 to 1195, 1204 to 1429, 1441 to 1474 were not interpolated.
+Mean reprojection error for LShoulder is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for LElbow is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for LWrist is 8.9 px (~ 0.007 m), reached with 0.0 excluded cameras. 
+  Frames 1469 to 1474 were interpolated.
+  Frames 2 to 1459 were not interpolated.
 
---> Mean reprojection error for all points on frames 1 to 1290 is 7.2 px, which roughly corresponds to 1.5 mm. 
+--> Mean reprojection error for all points on frames 1 to 1476 is 2.6 px, which roughly corresponds to 1.9 mm. 
 Cameras were excluded if likelihood was below 0.3 and if the reprojection error was above 15 px.
 Gaps were interpolated with linear method if smaller than 20 frames. Larger gaps were filled with the last valid value.
-In average, 0.82 cameras had to be excluded to reach these thresholds.
+In average, 0.0 cameras had to be excluded to reach these thresholds.
 
-Some frames could not be correctly triangulated: trial trimmed between frames [1, 1290].
+Some frames could not be correctly triangulated: trial trimmed between frames [1, 1476].
 You might need to tweak the triangulation parameters in Config.toml (for example, try increasing "reproj_error_threshold_triangulation").
-Camera int_cam02_img was excluded 41% of the time, and Camera int_cam01_img: 41%.
-3D coordinates are stored at C:\Users\fifty\Documents\ArmMotion\pose-3d\ArmMotion_1-1289.trc.
+Camera int_cam02_img was excluded 0% of the time, and Camera int_cam01_img: 0%.
+3D coordinates are stored at C:\Users\fifty\Documents\ArmMotion\pose-3d\ArmMotion_1-1475.trc.
+
+
+
+All trc files have been converted to c3d.
+Limb swapping was not handled.
+Lens distortions were not taken into account.
+
+Triangulation took 00h00m25s.
+
+
+---------------------------------------------------------------------
+Filtering 3D coordinates for , for all frames.
+On Thursday 03. December 2026, 18:01:53
+Project directory: .
+---------------------------------------------------------------------
+
+
+Filtering 3D trc data for person 0...
+--> Outliers rejected with a Hampel filter.
+--> Filter type: Butterworth low-pass. Order 4, Cut-off frequency 6 Hz.
+Filtered 3D .trc coordinates are stored at C:\Users\fifty\Documents\ArmMotion\pose-3d\ArmMotion_1-1475_filt_butterworth.trc.
+All filtered trc files have been converted to c3d.
+Filtering plots are saved in C:\Users\fifty\Documents\ArmMotion\pose-3d\filtering_plots_ik.
+
+
+
+---------------------------------------------------------------------
+OpenSim scaling and inverse kinematics for , for all frames.
+On Thursday 03. December 2026, 18:02:09
+Project directory: .
+---------------------------------------------------------------------
+
+No LSTM trc files found. Using non augmented trc files instead.
+At least one among the RAnkle, RKnee, RHip, RShoulder, LAnkle, LKnee, LHip, LShoulder markers is missing for computing the knee and hip angles. Not restricting these angles to be below 90° as a fallback.
+The Heel marker is missing from your model. Considering Foot to Heel size as 10 cm.
+The Head marker is missing from your model. Considering Neck to Head size as 1.33 times Neck to MidShoulder size.
+Subject height automatically calculated for ArmMotion_1-1475_filt_butterworth.trc: 1.51 m
+Subject mass: 70.0 kg
+
+Scaling TRC file: C:\Users\fifty\Documents\ArmMotion\pose-3d\ArmMotion_1-1475_filt_butterworth.trc...
+At least one among the RAnkle, RKnee, RHip, RShoulder, LAnkle, LKnee, LHip, LShoulder markers is missing for computing the knee and hip angles. Not restricting these angles to be below 90° as a fallback.
+	Done. Scaled model saved to C:\Users\fifty\Documents\ArmMotion\kinematics\ArmMotion_1-1475_filt_butterworth_scaled.osim
+
+Running inverse kinematics...
+Running inverse kinematics on C:\Users\fifty\Documents\ArmMotion\pose-3d\ArmMotion_1-1475_filt_butterworth.trc
+	Done. Joint angle data saved to C:\Users\fifty\Documents\ArmMotion\kinematics\ArmMotion_1-1475_filt_butterworth.mot
+
+OpenSim logs saved to C:\Users\fifty\Documents\ArmMotion\kinematics\opensim_logs.txt.
+
+OpenSim scaling and inverse kinematics took 00h00m54s.
+
+
+---------------------------------------------------------------------
+Pose estimation for , for all frames.
+On Thursday 03. December 2026, 18:05:00
+Project directory: .
+---------------------------------------------------------------------
+
+Estimating pose...
+
+Using model HALPE_26 for Body_with_feet pose estimation in balanced mode.
+Persons detection is run every 4 frames (pose estimation is run for every frame). Tracking is done with sports2d: match_by keypoints, predict_displacement False. Detections are dropped if their average keypoint likelihood is below 0.5.
+No valid CUDA, ROCM, or MPS installation found: using OpenVINO backend with CPU. Does not work on macOS for RTMO models.
+Cannot run pose estimation in parallel with display_detection=true. Set it to false for faster pose estimation.
+Tracking is performed with sports2d.
+
+Found 2 video files in videos.
+Using cpu device with openvino backend.
+--> Output video saved to C:\Users\fifty\Documents\ArmMotion\pose\cam01_pose.mp4.
+--> Output video saved to C:\Users\fifty\Documents\ArmMotion\pose\cam02_pose.mp4.
+
+Pose estimation took 00h03m46s.
+
+
+---------------------------------------------------------------------
+Camera synchronization for , for all frames.
+On Thursday 03. December 2026, 18:08:46
+Project directory: .
+---------------------------------------------------------------------
+
+Synchronizing...
+Selected keypoints: ['RWrist', 'RElbow', 'RShoulder']
+--> Camera #0: selected person #0 at time 0.00 ± 2.00 s
+--> Camera #1: selected person #0 at time 0.00 ± 2.00 s
+
+Keypoints used to compute the best synchronization offset: ['RWrist', 'RElbow', 'RShoulder'].
+These keypoints are filtered with a Butterworth filter (cut-off frequency: 6 Hz, order: 4).
+They are removed when their likelihood is below 0.4.
+
+
+--> Camera cam01 and cam02: 0 frames offset (0 on the selected section), correlation 0.98.
+Synchronization plots saved in C:\Users\fifty\Documents\ArmMotion\pose-sync.
+Synchronized json files saved in C:\Users\fifty\Documents\ArmMotion\pose-sync.
+
+Synchronization took 00h00m59s.
+
+
+---------------------------------------------------------------------
+Associating persons for , for all frames.
+On Thursday 03. December 2026, 18:09:45
+Project directory: .
+---------------------------------------------------------------------
+
+
+Single-person analysis selected.
+
+--> Mean reprojection error for Neck point on all frames is 93.5 px, which roughly corresponds to 68.6 mm. 
+--> In average, 0.05 cameras had to be excluded to reach the demanded 20 px error threshold after excluding points with likelihood below 0.3.
+
+Tracked json files are stored in C:\Users\fifty\Documents\ArmMotion\pose-associated.
+
+Associating persons took 00h00m25s.
+
+
+---------------------------------------------------------------------
+Triangulation of 2D points for , for all frames.
+On Thursday 03. December 2026, 18:10:11
+Project directory: .
+---------------------------------------------------------------------
+
+Triangulating in single-person mode.
+
+Mean reprojection error for Hip is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for RHip is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for RKnee is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for RAnkle is 3.5 px (~ 0.003 m), reached with 0.0 excluded cameras. 
+  No frames needed to be interpolated.
+Mean reprojection error for RBigToe is nan px (~ nan m), reached with 2.0 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for RSmallToe is nan px (~ nan m), reached with 2.0 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for RHeel is 7.6 px (~ 0.006 m), reached with 1.54 excluded cameras. 
+  Frames 2 to 20, 1462 to 1474 were interpolated.
+  Frames 22 to 95, 166 to 200, 222 to 252, 394 to 424, 586 to 613, 681 to 709, 866 to 888, 986 to 1011, 1094 to 1116, 1250 to 1276, 1406 to 1429 were not interpolated.
+Mean reprojection error for LHip is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for LKnee is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for LAnkle is 2.9 px (~ 0.002 m), reached with 0.0 excluded cameras. 
+  No frames needed to be interpolated.
+Mean reprojection error for LBigToe is nan px (~ nan m), reached with 2.0 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for LSmallToe is 5.4 px (~ 0.004 m), reached with 1.99 excluded cameras. 
+  Frames 2 to 371, 373 to 643, 645 to 731, 733 to 1139, 1145 to 1299, 1301 to 1474 were not interpolated.
+Mean reprojection error for LHeel is 9.9 px (~ 0.007 m), reached with 1.28 excluded cameras. 
+  Frames 1471 to 1474 were interpolated.
+  Frames 289 to 320 were not interpolated.
+Mean reprojection error for Neck is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for Head is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for Nose is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for RShoulder is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for RElbow is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for RWrist is 8.1 px (~ 0.006 m), reached with 0.0 excluded cameras. 
+  Frames 2 to 1021, 1030 to 1117, 1119 to 1194, 1203 to 1428, 1441 to 1474 were not interpolated.
+Mean reprojection error for LShoulder is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for LElbow is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for LWrist is 9.6 px (~ 0.007 m), reached with 0.0 excluded cameras. 
+  Frames 1469 to 1474 were interpolated.
+  Frames 2 to 1459 were not interpolated.
+
+--> Mean reprojection error for all points on frames 1 to 1476 is 4.2 px, which roughly corresponds to 3.1 mm. 
+Cameras were excluded if likelihood was below 0.3 and if the reprojection error was above 15 px.
+Gaps were interpolated with linear method if smaller than 20 frames. Larger gaps were filled with the last valid value.
+In average, 0.49 cameras had to be excluded to reach these thresholds.
+
+Some frames could not be correctly triangulated: trial trimmed between frames [1, 1476].
+You might need to tweak the triangulation parameters in Config.toml (for example, try increasing "reproj_error_threshold_triangulation").
+Camera int_cam02_img was excluded 25% of the time, and Camera int_cam01_img: 25%.
+3D coordinates are stored at C:\Users\fifty\Documents\ArmMotion\pose-3d\ArmMotion_1-1475.trc.
 
 
 
@@ -163,7 +2701,7 @@ Triangulation took 00h00m26s.
 
 ---------------------------------------------------------------------
 Filtering 3D coordinates for , for all frames.
-On Thursday 05. November 2026, 14:17:50
+On Thursday 03. December 2026, 18:10:38
 Project directory: .
 ---------------------------------------------------------------------
 
@@ -171,7 +2709,7 @@ Project directory: .
 Filtering 3D trc data for person 0...
 --> Outliers rejected with a Hampel filter.
 --> Filter type: Butterworth low-pass. Order 4, Cut-off frequency 6 Hz.
-Filtered 3D .trc coordinates are stored at C:\Users\fifty\Documents\ArmMotion\pose-3d\ArmMotion_1-1289_filt_butterworth.trc.
+Filtered 3D .trc coordinates are stored at C:\Users\fifty\Documents\ArmMotion\pose-3d\ArmMotion_1-1475_filt_butterworth.trc.
 All filtered trc files have been converted to c3d.
 Filtering plots are saved in C:\Users\fifty\Documents\ArmMotion\pose-3d\filtering_plots_ik.
 
@@ -179,17 +2717,17 @@ Filtering plots are saved in C:\Users\fifty\Documents\ArmMotion\pose-3d\filterin
 
 ---------------------------------------------------------------------
 Augmentation process for , for all frames.
-On Thursday 05. November 2026, 14:18:17
+On Thursday 03. December 2026, 18:11:08
 Project directory: .
 ---------------------------------------------------------------------
 
-Subject height automatically calculated for ArmMotion_1-1289_filt_butterworth.trc: 0.49 m
+Subject height automatically calculated for ArmMotion_1-1475_filt_butterworth.trc: 1.46 m
 
 
 Using Stanford LSTM v0.3 augmenter model. Feet are NOT vertically offset to be at floor level.
 Running v0.3_lower marker augmentation.
 Running v0.3_upper marker augmentation.
-Augmented marker coordinates are stored at C:\Users\fifty\Documents\ArmMotion\pose-3d\ArmMotion_1-1289_filt_butterworth_LSTM.trc.
+Augmented marker coordinates are stored at C:\Users\fifty\Documents\ArmMotion\pose-3d\ArmMotion_1-1475_filt_butterworth_LSTM.trc.
 Augmented trc files have been converted to c3d.
 
 Marker augmentation took 00h00m01s.
@@ -197,21 +2735,644 @@ Marker augmentation took 00h00m01s.
 
 ---------------------------------------------------------------------
 OpenSim scaling and inverse kinematics for , for all frames.
-On Thursday 05. November 2026, 14:18:20
+On Thursday 03. December 2026, 18:11:10
 Project directory: .
 ---------------------------------------------------------------------
 
-Subject height automatically calculated for ArmMotion_1-1289_filt_butterworth_LSTM.trc: 0.49 m
+Subject height automatically calculated for ArmMotion_1-1475_filt_butterworth_LSTM.trc: 1.46 m
 Subject mass: 70.0 kg
 
-Scaling TRC file: C:\Users\fifty\Documents\ArmMotion\pose-3d\ArmMotion_1-1289_filt_butterworth_LSTM.trc...
-	Done. Scaled model saved to C:\Users\fifty\Documents\ArmMotion\kinematics\ArmMotion_1-1289_filt_butterworth_LSTM_scaled.osim
+Scaling TRC file: C:\Users\fifty\Documents\ArmMotion\pose-3d\ArmMotion_1-1475_filt_butterworth_LSTM.trc...
+	Done. Scaled model saved to C:\Users\fifty\Documents\ArmMotion\kinematics\ArmMotion_1-1475_filt_butterworth_LSTM_scaled.osim
 
 Running inverse kinematics...
-Running inverse kinematics on C:\Users\fifty\Documents\ArmMotion\pose-3d\ArmMotion_1-1289_filt_butterworth_LSTM.trc
-	Done. Joint angle data saved to C:\Users\fifty\Documents\ArmMotion\kinematics\ArmMotion_1-1289_filt_butterworth_LSTM.mot
+Running inverse kinematics on C:\Users\fifty\Documents\ArmMotion\pose-3d\ArmMotion_1-1475_filt_butterworth_LSTM.trc
+	Done. Joint angle data saved to C:\Users\fifty\Documents\ArmMotion\kinematics\ArmMotion_1-1475_filt_butterworth_LSTM.mot
 
 OpenSim logs saved to C:\Users\fifty\Documents\ArmMotion\kinematics\opensim_logs.txt.
 
-OpenSim scaling and inverse kinematics took 00h01m34s.
+OpenSim scaling and inverse kinematics took 00h00m41s.
+
+
+---------------------------------------------------------------------
+Triangulation of 2D points for , for all frames.
+On Thursday 03. December 2026, 18:18:26
+Project directory: .
+---------------------------------------------------------------------
+
+Triangulating in single-person mode.
+
+Mean reprojection error for Hip is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for RHip is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for RKnee is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for RAnkle is 3.5 px (~ 0.003 m), reached with 0.0 excluded cameras. 
+  No frames needed to be interpolated.
+Mean reprojection error for RBigToe is nan px (~ nan m), reached with 2.0 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for RSmallToe is nan px (~ nan m), reached with 2.0 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for RHeel is 7.6 px (~ 0.006 m), reached with 1.54 excluded cameras. 
+  Frames 2 to 20, 1462 to 1474 were interpolated.
+  Frames 22 to 95, 166 to 200, 222 to 252, 394 to 424, 586 to 613, 681 to 709, 866 to 888, 986 to 1011, 1094 to 1116, 1250 to 1276, 1406 to 1429 were not interpolated.
+Mean reprojection error for LHip is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for LKnee is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for LAnkle is 2.9 px (~ 0.002 m), reached with 0.0 excluded cameras. 
+  No frames needed to be interpolated.
+Mean reprojection error for LBigToe is nan px (~ nan m), reached with 2.0 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for LSmallToe is 5.4 px (~ 0.004 m), reached with 1.99 excluded cameras. 
+  Frames 2 to 371, 373 to 643, 645 to 731, 733 to 1139, 1145 to 1299, 1301 to 1474 were not interpolated.
+Mean reprojection error for LHeel is 9.9 px (~ 0.007 m), reached with 1.28 excluded cameras. 
+  Frames 1471 to 1474 were interpolated.
+  Frames 289 to 320 were not interpolated.
+Mean reprojection error for Neck is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for Head is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for Nose is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for RShoulder is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for RElbow is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for RWrist is 8.1 px (~ 0.006 m), reached with 0.0 excluded cameras. 
+  Frames 2 to 1021, 1030 to 1117, 1119 to 1194, 1203 to 1428, 1441 to 1474 were not interpolated.
+Mean reprojection error for LShoulder is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for LElbow is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for LWrist is 9.6 px (~ 0.007 m), reached with 0.0 excluded cameras. 
+  Frames 1469 to 1474 were interpolated.
+  Frames 2 to 1459 were not interpolated.
+
+--> Mean reprojection error for all points on frames 1 to 1476 is 4.2 px, which roughly corresponds to 3.1 mm. 
+Cameras were excluded if likelihood was below 0.3 and if the reprojection error was above 15 px.
+Gaps were interpolated with linear method if smaller than 20 frames. Larger gaps were filled with the last valid value.
+In average, 0.49 cameras had to be excluded to reach these thresholds.
+
+Some frames could not be correctly triangulated: trial trimmed between frames [1, 1476].
+You might need to tweak the triangulation parameters in Config.toml (for example, try increasing "reproj_error_threshold_triangulation").
+Camera int_cam02_img was excluded 25% of the time, and Camera int_cam01_img: 25%.
+3D coordinates are stored at C:\Users\fifty\Documents\ArmMotion\pose-3d\ArmMotion_1-1475.trc.
+
+
+
+All trc files have been converted to c3d.
+Limb swapping was not handled.
+Lens distortions were not taken into account.
+
+Triangulation took 00h00m07s.
+
+
+---------------------------------------------------------------------
+Camera calibration
+On Thursday 03. December 2026, 18:45:22
+Calibration directory: C:\Users\fifty\Documents\ArmMotion\calibration
+---------------------------------------------------------------------
+
+
+Calculating intrinsic parameters...
+
+Camera int_cam01_img:
+The folder C:\Users\fifty\Documents\ArmMotion\calibration\intrinsics\int_cam01_img does not exist or does not contain any files with extension .jpg.
+NoneType: None
+
+---------------------------------------------------------------------
+Camera calibration
+On Thursday 03. December 2026, 18:50:18
+Calibration directory: C:\Users\fifty\Documents\ArmMotion\calibration
+---------------------------------------------------------------------
+
+
+Calculating intrinsic parameters...
+
+Camera int_cam01_img:
+cam01_int_1.jpg: Corners not found: please label them by hand.
+
+---------------------------------------------------------------------
+Camera calibration
+On Thursday 03. December 2026, 18:51:05
+Calibration directory: C:\Users\fifty\Documents\ArmMotion\calibration
+---------------------------------------------------------------------
+
+
+Calculating intrinsic parameters...
+
+Camera int_cam01_img:
+cam01_int_1.jpg: Corners not found: please label them by hand.
+
+---------------------------------------------------------------------
+Camera calibration
+On Thursday 03. December 2026, 18:58:30
+Calibration directory: C:\Users\fifty\Documents\ArmMotion\calibration
+---------------------------------------------------------------------
+
+
+Calculating intrinsic parameters...
+
+Camera int_cam01_img:
+cam01_int_1.jpg: Corners not found: please label them by hand.
+
+---------------------------------------------------------------------
+Camera calibration
+On Thursday 03. December 2026, 18:58:57
+Calibration directory: C:\Users\fifty\Documents\ArmMotion\calibration
+---------------------------------------------------------------------
+
+
+Calculating intrinsic parameters...
+
+Camera int_cam01_img:
+cam01_int_1.jpg: Corners not found: please label them by hand.
+
+---------------------------------------------------------------------
+Camera calibration
+On Thursday 03. December 2026, 18:59:20
+Calibration directory: C:\Users\fifty\Documents\ArmMotion\calibration
+---------------------------------------------------------------------
+
+
+Calculating intrinsic parameters...
+
+Camera int_cam01_img:
+cam01_int_1.jpg: Corners not found: please label them by hand.
+
+---------------------------------------------------------------------
+Camera calibration
+On Thursday 03. December 2026, 19:00:01
+Calibration directory: C:\Users\fifty\Documents\ArmMotion\calibration
+---------------------------------------------------------------------
+
+
+Calculating intrinsic parameters...
+
+Camera int_cam01_img:
+cam01_int_1.jpg: Corners not found: please label them by hand.
+
+---------------------------------------------------------------------
+Camera calibration
+On Thursday 03. December 2026, 19:20:23
+Calibration directory: C:\Users\fifty\Documents\ArmMotion\calibration
+---------------------------------------------------------------------
+
+
+Calculating intrinsic parameters...
+
+Camera int_cam01_img:
+cam01_int_1.jpg: Corners not found: please label them by hand.
+
+---------------------------------------------------------------------
+Camera calibration
+On Thursday 03. December 2026, 19:21:05
+Calibration directory: C:\Users\fifty\Documents\ArmMotion\calibration
+---------------------------------------------------------------------
+
+
+Calculating intrinsic parameters...
+
+Camera int_cam01_img:
+cam01_int_1.jpg: Corners not found: please label them by hand.
+
+---------------------------------------------------------------------
+Camera calibration
+On Thursday 03. December 2026, 19:23:01
+Calibration directory: C:\Users\fifty\Documents\ArmMotion\calibration
+---------------------------------------------------------------------
+
+
+Calculating intrinsic parameters...
+
+Camera int_cam01_img:
+cam01_int_1.jpg: Corners not found: please label them by hand.
+cam01_int_2.jpg: Corners not found: please label them by hand.
+cam01_int_3.jpg: Corners not found: please label them by hand.
+cam01_int_4.jpg: Corners not found: please label them by hand.
+cam01_int_5.jpg: Corners not found: please label them by hand.
+cam01_int_6.jpg: Corners not found: please label them by hand.
+cam01_int_7.jpg: Corners not found: please label them by hand.
+cam01_int_8.jpg: Corners not found: please label them by hand.
+Corners were detected only on 8 images for camera int_cam01_img. Calibration of intrinsic parameters may not be accurate with fewer than 10 good images of the board.
+Intrinsics error: 1.923 px for each cameras.
+
+Camera int_cam02_img:
+cam02_int_1.jpg: Corners not found: please label them by hand.
+cam02_int_2.jpg: Corners not found: please label them by hand.
+cam02_int_3.jpg: Corners not found: please label them by hand.
+cam02_int_4.jpg: Corners not found: please label them by hand.
+cam02_int_5.jpg: Corners not found: please label them by hand.
+cam02_int_6.jpg: Corners not found: please label them by hand.
+cam02_int_7.jpg: Corners not found: please label them by hand.
+cam02_int_8.jpg: Corners not found: please label them by hand.
+Corners were detected only on 8 images for camera int_cam02_img. Calibration of intrinsic parameters may not be accurate with fewer than 10 good images of the board.
+Intrinsics error: 0.907 px for each cameras.
+
+Calculating extrinsic parameters...
+
+Camera cam01_ext.jpg:
+cam01_ext.jpg: Corners not found: please label them by hand.
+
+Camera cam02_ext.jpg:
+cam02_ext.jpg: Corners not found: please label them by hand.
+
+--> Residual (RMS) calibration errors for each camera are respectively [2.976, 2.489] px, 
+which corresponds to [2.072, 3.225] mm.
+
+Calibration file is stored at C:\Users\fifty\Documents\ArmMotion\calibration\Calib_board.toml.
+
+Calibration took 1092.64 seconds.
+
+
+---------------------------------------------------------------------
+Pose estimation for , for all frames.
+On Thursday 03. December 2026, 19:41:14
+Project directory: .
+---------------------------------------------------------------------
+
+Estimating pose...
+
+Using model HALPE_26 for Body_with_feet pose estimation in balanced mode.
+Persons detection is run every 4 frames (pose estimation is run for every frame). Tracking is done with sports2d: match_by keypoints, predict_displacement False. Detections are dropped if their average keypoint likelihood is below 0.5.
+No valid CUDA, ROCM, or MPS installation found: using OpenVINO backend with CPU. Does not work on macOS for RTMO models.
+Cannot run pose estimation in parallel with display_detection=true. Set it to false for faster pose estimation.
+Tracking is performed with sports2d.
+
+Found 2 video files in videos.
+Using cpu device with openvino backend.
+--> Output video saved to C:\Users\fifty\Documents\ArmMotion\pose\cam01_pose.mp4.
+--> Output video saved to C:\Users\fifty\Documents\ArmMotion\pose\cam02_pose.mp4.
+
+Pose estimation took 00h04m23s.
+
+
+---------------------------------------------------------------------
+Camera synchronization for , for all frames.
+On Thursday 03. December 2026, 19:45:40
+Project directory: .
+---------------------------------------------------------------------
+
+Synchronizing...
+Selected keypoints: ['RWrist', 'RElbow', 'RShoulder']
+--> Camera #0: selected person #0 at time 0.00 ± 2.00 s
+--> Camera #1: selected person #0 at time 0.00 ± 2.00 s
+
+Keypoints used to compute the best synchronization offset: ['RWrist', 'RElbow', 'RShoulder'].
+These keypoints are filtered with a Butterworth filter (cut-off frequency: 6 Hz, order: 4).
+They are removed when their likelihood is below 0.4.
+
+
+--> Camera cam01 and cam02: 0 frames offset (0 on the selected section), correlation 0.98.
+Synchronization plots saved in C:\Users\fifty\Documents\ArmMotion\pose-sync.
+Synchronized json files saved in C:\Users\fifty\Documents\ArmMotion\pose-sync.
+
+Synchronization took 00h01m06s.
+
+
+---------------------------------------------------------------------
+Associating persons for , for all frames.
+On Thursday 03. December 2026, 19:46:46
+Project directory: .
+---------------------------------------------------------------------
+
+
+Single-person analysis selected.
+
+--> Mean reprojection error for Neck point on all frames is 17.5 px, which roughly corresponds to 12.2 mm. 
+--> In average, 0.05 cameras had to be excluded to reach the demanded 20 px error threshold after excluding points with likelihood below 0.3.
+
+Tracked json files are stored in C:\Users\fifty\Documents\ArmMotion\pose-associated.
+
+Associating persons took 00h00m24s.
+
+
+---------------------------------------------------------------------
+Triangulation of 2D points for , for all frames.
+On Thursday 03. December 2026, 19:47:11
+Project directory: .
+---------------------------------------------------------------------
+
+Triangulating in single-person mode.
+
+Mean reprojection error for Hip is 11.1 px (~ 0.008 m), reached with 0.0 excluded cameras. 
+  No frames needed to be interpolated.
+Mean reprojection error for RHip is 13.3 px (~ 0.009 m), reached with 0.0 excluded cameras. 
+  Frames 255 to 278, 378 to 398, 1163 to 1185 were not interpolated.
+Mean reprojection error for RKnee is 8.8 px (~ 0.006 m), reached with 0.0 excluded cameras. 
+  No frames needed to be interpolated.
+Mean reprojection error for RAnkle is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for RBigToe is nan px (~ nan m), reached with 2.0 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for RSmallToe is nan px (~ nan m), reached with 2.0 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for RHeel is nan px (~ nan m), reached with 1.54 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for LHip is 13.1 px (~ 0.009 m), reached with 0.0 excluded cameras. 
+  No frames needed to be interpolated.
+Mean reprojection error for LKnee is 12.2 px (~ 0.008 m), reached with 0.0 excluded cameras. 
+  No frames needed to be interpolated.
+Mean reprojection error for LAnkle is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for LBigToe is nan px (~ nan m), reached with 2.0 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for LSmallToe is nan px (~ nan m), reached with 1.99 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for LHeel is nan px (~ nan m), reached with 1.28 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for Neck is 13.5 px (~ 0.009 m), reached with 0.0 excluded cameras. 
+  Frames 2 to 285, 287 to 314, 316 to 348, 375 to 436, 442 to 526, 528 to 624, 630 to 659, 668 to 712, 736 to 820, 843 to 878, 1079 to 1106, 1118 to 1141, 1294 to 1329, 1454 to 1474 were not interpolated.
+Mean reprojection error for Head is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for Nose is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for RShoulder is 13.3 px (~ 0.009 m), reached with 0.0 excluded cameras. 
+  Frames 1467 to 1474 were interpolated.
+  Frames 2 to 24, 66 to 141, 190 to 390, 392 to 438, 440 to 712, 718 to 862, 864 to 885, 887 to 991, 993 to 1025, 1044 to 1104, 1106 to 1158, 1175 to 1204, 1280 to 1331, 1333 to 1451 were not interpolated.
+Mean reprojection error for RElbow is 10.8 px (~ 0.008 m), reached with 0.0 excluded cameras. 
+  Frames 248 to 283, 311 to 332, 429 to 449, 604 to 629, 634 to 655, 722 to 742, 887 to 915, 1011 to 1036, 1106 to 1134, 1187 to 1215, 1268 to 1302, 1423 to 1447 were not interpolated.
+Mean reprojection error for RWrist is 8.9 px (~ 0.006 m), reached with 0.0 excluded cameras. 
+  Frames 230 to 252, 319 to 339, 606 to 628, 698 to 718, 884 to 928, 1013 to 1036, 1108 to 1133, 1188 to 1220, 1390 to 1412, 1423 to 1446 were not interpolated.
+Mean reprojection error for LShoulder is 5.1 px (~ 0.004 m), reached with 0.0 excluded cameras. 
+  No frames needed to be interpolated.
+Mean reprojection error for LElbow is 8.3 px (~ 0.006 m), reached with 0.0 excluded cameras. 
+  Frames 2 to 11 were interpolated.
+Mean reprojection error for LWrist is 2.9 px (~ 0.002 m), reached with 0.0 excluded cameras. 
+  Frames 2 to 11 were interpolated.
+
+--> Mean reprojection error for all points on frames 1 to 1476 is 8.7 px, which roughly corresponds to 6.1 mm. 
+Cameras were excluded if likelihood was below 0.3 and if the reprojection error was above 15 px.
+Gaps were interpolated with linear method if smaller than 20 frames. Larger gaps were filled with the last valid value.
+In average, 0.49 cameras had to be excluded to reach these thresholds.
+
+Some frames could not be correctly triangulated: trial trimmed between frames [1, 1476].
+You might need to tweak the triangulation parameters in Config.toml (for example, try increasing "reproj_error_threshold_triangulation").
+Camera int_cam02_img was excluded 25% of the time, and Camera int_cam01_img: 25%.
+3D coordinates are stored at C:\Users\fifty\Documents\ArmMotion\pose-3d\ArmMotion_1-1475.trc.
+
+
+
+All trc files have been converted to c3d.
+Limb swapping was not handled.
+Lens distortions were not taken into account.
+
+Triangulation took 00h00m26s.
+
+
+---------------------------------------------------------------------
+Filtering 3D coordinates for , for all frames.
+On Thursday 03. December 2026, 19:47:38
+Project directory: .
+---------------------------------------------------------------------
+
+
+Filtering 3D trc data for person 0...
+--> Outliers rejected with a Hampel filter.
+--> Filter type: Butterworth low-pass. Order 4, Cut-off frequency 6 Hz.
+Filtered 3D .trc coordinates are stored at C:\Users\fifty\Documents\ArmMotion\pose-3d\ArmMotion_1-1475_filt_butterworth.trc.
+All filtered trc files have been converted to c3d.
+Filtering plots are saved in C:\Users\fifty\Documents\ArmMotion\pose-3d\filtering_plots_ik.
+
+
+
+---------------------------------------------------------------------
+Augmentation process for , for all frames.
+On Thursday 03. December 2026, 19:48:09
+Project directory: .
+---------------------------------------------------------------------
+
+Subject height automatically calculated for ArmMotion_1-1475_filt_butterworth.trc: 4.06 m
+
+
+Using Stanford LSTM v0.3 augmenter model. Feet are NOT vertically offset to be at floor level.
+Running v0.3_lower marker augmentation.
+Running v0.3_upper marker augmentation.
+Augmented marker coordinates are stored at C:\Users\fifty\Documents\ArmMotion\pose-3d\ArmMotion_1-1475_filt_butterworth_LSTM.trc.
+Augmented trc files have been converted to c3d.
+
+Marker augmentation took 00h00m01s.
+
+
+---------------------------------------------------------------------
+OpenSim scaling and inverse kinematics for , for all frames.
+On Thursday 03. December 2026, 19:48:12
+Project directory: .
+---------------------------------------------------------------------
+
+Subject height automatically calculated for ArmMotion_1-1475_filt_butterworth_LSTM.trc: 4.06 m
+Subject mass: 70.0 kg
+
+Scaling TRC file: C:\Users\fifty\Documents\ArmMotion\pose-3d\ArmMotion_1-1475_filt_butterworth_LSTM.trc...
+	Done. Scaled model saved to C:\Users\fifty\Documents\ArmMotion\kinematics\ArmMotion_1-1475_filt_butterworth_LSTM_scaled.osim
+
+Running inverse kinematics...
+Running inverse kinematics on C:\Users\fifty\Documents\ArmMotion\pose-3d\ArmMotion_1-1475_filt_butterworth_LSTM.trc
+	Done. Joint angle data saved to C:\Users\fifty\Documents\ArmMotion\kinematics\ArmMotion_1-1475_filt_butterworth_LSTM.mot
+
+OpenSim logs saved to C:\Users\fifty\Documents\ArmMotion\kinematics\opensim_logs.txt.
+
+OpenSim scaling and inverse kinematics took 00h01m32s.
+
+
+---------------------------------------------------------------------
+Triangulation of 2D points for , for all frames.
+On Thursday 03. December 2026, 19:52:09
+Project directory: .
+---------------------------------------------------------------------
+
+Triangulating in single-person mode.
+
+Mean reprojection error for Hip is 11.1 px (~ 0.008 m), reached with 0.0 excluded cameras. 
+  No frames needed to be interpolated.
+Mean reprojection error for RHip is 13.3 px (~ 0.009 m), reached with 0.0 excluded cameras. 
+  Frames 255 to 278, 378 to 398, 1163 to 1185 were not interpolated.
+Mean reprojection error for RKnee is 8.8 px (~ 0.006 m), reached with 0.0 excluded cameras. 
+  No frames needed to be interpolated.
+Mean reprojection error for RAnkle is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for RBigToe is nan px (~ nan m), reached with 2.0 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for RSmallToe is nan px (~ nan m), reached with 2.0 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for RHeel is nan px (~ nan m), reached with 1.54 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for LHip is 13.1 px (~ 0.009 m), reached with 0.0 excluded cameras. 
+  No frames needed to be interpolated.
+Mean reprojection error for LKnee is 12.2 px (~ 0.008 m), reached with 0.0 excluded cameras. 
+  No frames needed to be interpolated.
+Mean reprojection error for LAnkle is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for LBigToe is nan px (~ nan m), reached with 2.0 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for LSmallToe is nan px (~ nan m), reached with 1.99 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for LHeel is nan px (~ nan m), reached with 1.28 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for Neck is 13.5 px (~ 0.009 m), reached with 0.0 excluded cameras. 
+  Frames 2 to 285, 287 to 314, 316 to 348, 375 to 436, 442 to 526, 528 to 624, 630 to 659, 668 to 712, 736 to 820, 843 to 878, 1079 to 1106, 1118 to 1141, 1294 to 1329, 1454 to 1474 were not interpolated.
+Mean reprojection error for Head is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for Nose is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for RShoulder is 13.3 px (~ 0.009 m), reached with 0.0 excluded cameras. 
+  Frames 1467 to 1474 were interpolated.
+  Frames 2 to 24, 66 to 141, 190 to 390, 392 to 438, 440 to 712, 718 to 862, 864 to 885, 887 to 991, 993 to 1025, 1044 to 1104, 1106 to 1158, 1175 to 1204, 1280 to 1331, 1333 to 1451 were not interpolated.
+Mean reprojection error for RElbow is 10.8 px (~ 0.008 m), reached with 0.0 excluded cameras. 
+  Frames 248 to 283, 311 to 332, 429 to 449, 604 to 629, 634 to 655, 722 to 742, 887 to 915, 1011 to 1036, 1106 to 1134, 1187 to 1215, 1268 to 1302, 1423 to 1447 were not interpolated.
+Mean reprojection error for RWrist is 8.9 px (~ 0.006 m), reached with 0.0 excluded cameras. 
+  Frames 230 to 252, 319 to 339, 606 to 628, 698 to 718, 884 to 928, 1013 to 1036, 1108 to 1133, 1188 to 1220, 1390 to 1412, 1423 to 1446 were not interpolated.
+Mean reprojection error for LShoulder is 5.1 px (~ 0.004 m), reached with 0.0 excluded cameras. 
+  No frames needed to be interpolated.
+Mean reprojection error for LElbow is 8.3 px (~ 0.006 m), reached with 0.0 excluded cameras. 
+  Frames 2 to 11 were interpolated.
+Mean reprojection error for LWrist is 2.9 px (~ 0.002 m), reached with 0.0 excluded cameras. 
+  Frames 2 to 11 were interpolated.
+
+--> Mean reprojection error for all points on frames 1 to 1476 is 8.7 px, which roughly corresponds to 6.1 mm. 
+Cameras were excluded if likelihood was below 0.3 and if the reprojection error was above 15 px.
+Gaps were interpolated with linear method if smaller than 20 frames. Larger gaps were filled with the last valid value.
+In average, 0.49 cameras had to be excluded to reach these thresholds.
+
+Some frames could not be correctly triangulated: trial trimmed between frames [1, 1476].
+You might need to tweak the triangulation parameters in Config.toml (for example, try increasing "reproj_error_threshold_triangulation").
+Camera int_cam02_img was excluded 25% of the time, and Camera int_cam01_img: 25%.
+3D coordinates are stored at C:\Users\fifty\Documents\ArmMotion\pose-3d\ArmMotion_1-1475.trc.
+
+
+
+All trc files have been converted to c3d.
+Limb swapping was not handled.
+Lens distortions were not taken into account.
+
+Triangulation took 00h00m10s.
+
+
+---------------------------------------------------------------------
+Triangulation of 2D points for , for all frames.
+On Thursday 03. December 2026, 19:55:45
+Project directory: .
+---------------------------------------------------------------------
+
+Triangulating in single-person mode.
+
+Mean reprojection error for Hip is 11.6 px (~ 0.008 m), reached with 0.0 excluded cameras. 
+  No frames needed to be interpolated.
+Mean reprojection error for RHip is 16.4 px (~ 0.011 m), reached with 0.0 excluded cameras. 
+  No frames needed to be interpolated.
+Mean reprojection error for RKnee is 8.9 px (~ 0.006 m), reached with 0.0 excluded cameras. 
+  No frames needed to be interpolated.
+Mean reprojection error for RAnkle is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for RBigToe is nan px (~ nan m), reached with 2.0 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for RSmallToe is nan px (~ nan m), reached with 2.0 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for RHeel is nan px (~ nan m), reached with 1.54 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for LHip is 14.7 px (~ 0.01 m), reached with 0.0 excluded cameras. 
+  No frames needed to be interpolated.
+Mean reprojection error for LKnee is 14.4 px (~ 0.01 m), reached with 0.0 excluded cameras. 
+  No frames needed to be interpolated.
+Mean reprojection error for LAnkle is nan px (~ nan m), reached with 0.0 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for LBigToe is nan px (~ nan m), reached with 2.0 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for LSmallToe is nan px (~ nan m), reached with 1.99 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for LHeel is nan px (~ nan m), reached with 1.28 excluded cameras. 
+  Frames 2 to 1474 were not interpolated.
+Mean reprojection error for Neck is 17.5 px (~ 0.012 m), reached with 0.0 excluded cameras. 
+  No frames needed to be interpolated.
+Mean reprojection error for Head is 28.5 px (~ 0.02 m), reached with 0.0 excluded cameras. 
+  Frames 2 to 2, 1464 to 1474 were interpolated.
+Mean reprojection error for Nose is 22.2 px (~ 0.015 m), reached with 0.0 excluded cameras. 
+  No frames needed to be interpolated.
+Mean reprojection error for RShoulder is 19.0 px (~ 0.013 m), reached with 0.0 excluded cameras. 
+  No frames needed to be interpolated.
+Mean reprojection error for RElbow is 15.8 px (~ 0.011 m), reached with 0.0 excluded cameras. 
+  No frames needed to be interpolated.
+Mean reprojection error for RWrist is 13.7 px (~ 0.01 m), reached with 0.0 excluded cameras. 
+  Frames 1190 to 1217 were not interpolated.
+Mean reprojection error for LShoulder is 5.3 px (~ 0.004 m), reached with 0.0 excluded cameras. 
+  No frames needed to be interpolated.
+Mean reprojection error for LElbow is 8.7 px (~ 0.006 m), reached with 0.0 excluded cameras. 
+  No frames needed to be interpolated.
+Mean reprojection error for LWrist is 3.1 px (~ 0.002 m), reached with 0.0 excluded cameras. 
+  No frames needed to be interpolated.
+
+--> Mean reprojection error for all points on frames 1 to 1476 is 13.9 px, which roughly corresponds to 9.7 mm. 
+Cameras were excluded if likelihood was below 0.3 and if the reprojection error was above 30 px.
+Gaps were interpolated with linear method if smaller than 20 frames. Larger gaps were filled with the last valid value.
+In average, 0.49 cameras had to be excluded to reach these thresholds.
+
+Some frames could not be correctly triangulated: trial trimmed between frames [1, 1476].
+You might need to tweak the triangulation parameters in Config.toml (for example, try increasing "reproj_error_threshold_triangulation").
+Camera int_cam02_img was excluded 25% of the time, and Camera int_cam01_img: 25%.
+3D coordinates are stored at C:\Users\fifty\Documents\ArmMotion\pose-3d\ArmMotion_1-1475.trc.
+
+
+
+All trc files have been converted to c3d.
+Limb swapping was not handled.
+Lens distortions were not taken into account.
+
+Triangulation took 00h00m09s.
+
+
+---------------------------------------------------------------------
+Filtering 3D coordinates for , for all frames.
+On Thursday 03. December 2026, 19:56:51
+Project directory: .
+---------------------------------------------------------------------
+
+
+Filtering 3D trc data for person 0...
+--> Outliers rejected with a Hampel filter.
+--> Filter type: Butterworth low-pass. Order 4, Cut-off frequency 6 Hz.
+Filtered 3D .trc coordinates are stored at C:\Users\fifty\Documents\ArmMotion\pose-3d\ArmMotion_1-1475_filt_butterworth.trc.
+All filtered trc files have been converted to c3d.
+Filtering plots are saved in C:\Users\fifty\Documents\ArmMotion\pose-3d\filtering_plots_ik.
+
+
+
+---------------------------------------------------------------------
+Augmentation process for , for all frames.
+On Thursday 03. December 2026, 19:57:10
+Project directory: .
+---------------------------------------------------------------------
+
+Subject height automatically calculated for ArmMotion_1-1475_filt_butterworth.trc: 2.81 m
+
+
+Using Stanford LSTM v0.3 augmenter model. Feet are NOT vertically offset to be at floor level.
+Running v0.3_lower marker augmentation.
+Running v0.3_upper marker augmentation.
+Augmented marker coordinates are stored at C:\Users\fifty\Documents\ArmMotion\pose-3d\ArmMotion_1-1475_filt_butterworth_LSTM.trc.
+Augmented trc files have been converted to c3d.
+
+Marker augmentation took 00h00m01s.
+
+
+---------------------------------------------------------------------
+OpenSim scaling and inverse kinematics for , for all frames.
+On Thursday 03. December 2026, 19:57:11
+Project directory: .
+---------------------------------------------------------------------
+
+Subject height automatically calculated for ArmMotion_1-1475_filt_butterworth_LSTM.trc: 2.81 m
+Subject mass: 70.0 kg
+
+Scaling TRC file: C:\Users\fifty\Documents\ArmMotion\pose-3d\ArmMotion_1-1475_filt_butterworth_LSTM.trc...
+	Done. Scaled model saved to C:\Users\fifty\Documents\ArmMotion\kinematics\ArmMotion_1-1475_filt_butterworth_LSTM_scaled.osim
+
+Running inverse kinematics...
+Running inverse kinematics on C:\Users\fifty\Documents\ArmMotion\pose-3d\ArmMotion_1-1475_filt_butterworth_LSTM.trc
+	Done. Joint angle data saved to C:\Users\fifty\Documents\ArmMotion\kinematics\ArmMotion_1-1475_filt_butterworth_LSTM.mot
+
+OpenSim logs saved to C:\Users\fifty\Documents\ArmMotion\kinematics\opensim_logs.txt.
+
+OpenSim scaling and inverse kinematics took 00h01m27s.
 

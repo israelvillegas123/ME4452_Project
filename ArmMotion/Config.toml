@@ -155,7 +155,7 @@ calibration_type = 'calculate' # 'convert' or 'calculate'
 
       # Camera placements, need to be done before every session
       [calibration.calculate.extrinsics]
-      calculate_extrinsics = true # true or false (lowercase) 
+      calculate_extrinsics = false # true or false (lowercase) 
       extrinsics_method = 'board' # 'board', 'scene', 'keypoints'
       extrinsics_extension = 'jpg' # any video or image extension
       # 'board' should be large enough to be detected when laid on the floor. Not recommended.
@@ -203,7 +203,7 @@ calibration_type = 'calculate' # 'convert' or 'calculate'
 
 [triangulation]
 # for each frame, each keypoint: if results are not good, we remove a camera and try again
-reproj_error_threshold_triangulation = 15 # px # if reprojection error is above, triangulation results won't be accepted
+reproj_error_threshold_triangulation = 30 # px # if reprojection error is above, triangulation results won't be accepted
 likelihood_threshold_triangulation= 0.3 # if 2D likelihood is below, estimations for this camera won't be accepted
 min_cameras_for_triangulation = 2 # stops trying to triangulate if results still not good with min_cameras_for_triangulation cameras. 
                                   # Increase if you have many cameras and want to be more robust to occlusions
