@@ -1,0 +1,9 @@
+source_trial,split,raw_samples,accepted_segments,usable_segment_samples,window_samples
+arm_angles2,Training,1474,5,1354,1274
+arm_angles3,Training,752,2,752,720
+arm_angles4,Training,899,3,774,726
+arm_angles5,Training,1248,1,1248,1232
+arm_angles6,Training,1658,2,1543,1511
+arm_angles7,Training,524,2,372,340
+arm_angles8,Validation,1752,4,1477,1413
+arm_angles9,Testing,810,1,684,668
