@@ -347,7 +347,7 @@ HOME
 → open gripper
 → HOME
 
-This would be designed through a FSM. The LLM would then translate English into a high-level goal such as {"task": "PICK_AND_PLACE", "object": "red_cube", "destination": "green_zone"}. The role of the planner is to choose the motion sequence, verify the state, and handle handle failures. 
+This would be designed through a FSM. The LLM would then translate English into a high-level goal such as {"task": "PICK_AND_PLACE", "object": "red_cube", "destination": "green_zone"}. The role of the planner is to choose the motion sequence, verify the state, and handle handle failures. In essence, the LLM is the UI while the the task planner does the actual coding and background work. 
 
 # Q5 - What does the LLM model actually do? 
 The LLM's role is English sentence -> user intent / approved action label. It does not: 
@@ -359,5 +359,3 @@ The LLM's role is English sentence -> user intent / approved action label. It do
 - plan collision-free motion
 - decide whether a grasp succeeded
 - control the physical QArm
-
-which prevents the LLM from hallucinating (making up unsafe/invalid joint commands). 
