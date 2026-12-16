@@ -18,6 +18,7 @@ sends a ROS 2 trajectory command.
 ## System Architecture
 
 flowchart TD
+
     A[Human-motion videos] --> B[Pose2Sim joint-angle extraction]
     B --> C[Quality control and continuous segments]
     C --> D[Filtering and per-segment baseline removal]
