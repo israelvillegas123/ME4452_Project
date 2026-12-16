@@ -295,3 +295,69 @@ For a clear replay video:
 Figure 1. 4D0F QArm model in Gazebo simulation environment. 
 
 Preliminary demo video using 4DOF QArm robot arm, Gazebo simulation model on Mac, and Qwen/Ollama machine learning model to convert English text into joint commands for QArm: https://youtu.be/gY3Gnn0r_Gs 
+
+## Q&A
+# Q1 - What does the actual conversion of commands? 
+The actual conversion is done by a Python node, not the LLM. For example, a user may ask "turn the QArm 45 deg CW."
+The Qwen/Ollama model inteprets this as a REACH_FORWARD action. Python then safely maps this into a 4x1 vector in radians based on the QArm datasheet model specifications as joint limits, defined as yaw_joint, shoulder, elbow, and wrist. The ROS2JointTracetory is fed into the Gazebo joint controller. The Gazebo simulation model then makes the QArm model move. 
+
+# Q2 - What does each layer do? 
+| Layer | Current component | Actual role |
+|---|---|---|
+| Language interpretation | Local Qwen model through Ollama | Converts flexible English into one allowed action label. |
+| Validation | `QArmAction` Pydantic schema | Rejects outputs that are not one of the approved action names. |
+| Command conversion / safety layer | `qarm_gazebo_llm_commander.py` | Maps an approved action to known, bounded joint positions. |
+| Trajectory generation | `publish_pose()` | Creates a ROS 2 `JointTrajectory` message with joint names, target positions, and a 3-second motion duration. |
+| Low-level control | `joint_trajectory_controller` | Interpolates and sends position commands to the simulated joints. |
+| Simulation | Gazebo + `gz_ros2_control` | Simulates the QArm links, joints, gravity, and state feedback. |
+
+# Q3 - What is the python workflow / pipeline? 
+command_from_prompt()
+    ↓
+interpret_prompt()
+    ↓
+Ollama response: {"action": "REACH_FORWARD"}
+    ↓
+publish_pose("REACH_FORWARD")
+    ↓
+self.poses["REACH_FORWARD"]
+    ↓
+JointTrajectory message
+    ↓
+/joint_trajectory_controller/joint_trajectory
+
+# Q4 - Is there a task planner? 
+Not as of yet. The current system uses a constrained language-command interpreter and action dispatcher/interface with deterministic trajectory generation, not a full task planner. The closes thing to a task planner in the current system is 
+self.poses = {
+    "HOME": ...,
+    "READY": ...,
+    "REACH_FORWARD": ...,
+    "TURN_LEFT": ...,
+    "TURN_RIGHT": ...,
+}
+The ML model chooses one approved pose at a time. It does not reason through a multi-step objective, check object locations, plan collision-free paths, or react to failed grasps. In the future, a task planner / task-planning layer would accept a command such as "Pick up the red block and place it in the green zone." It would then follow the following sequence: 
+
+HOME
+→ READY
+→ move above pickup location
+→ lower end effector
+→ close gripper
+→ verify grasp
+→ move above drop zone
+→ open gripper
+→ HOME
+
+This would be designed through a FSM. The LLM would then translate English into a high-level goal such as {"task": "PICK_AND_PLACE", "object": "red_cube", "destination": "green_zone"}. The role of the planner is to choose the motion sequence, verify the state, and handle handle failures. 
+
+# Q5 - What does the LLM model actually do? 
+The LLM's role is English sentence -> user intent / approved action label. It does not: 
+- calculate inverse kinematics
+- generate raw motor angles
+- generate a full trajectory
+- control joint velocity in real time
+- observe Gazebo state
+- plan collision-free motion
+- decide whether a grasp succeeded
+- control the physical QArm
+
+which prevents the LLM from hallucinating (making up unsafe/invalid joint commands). 
