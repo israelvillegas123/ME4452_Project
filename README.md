@@ -278,6 +278,7 @@ For a clear replay video:
   camera model.
 - The language interface is constrained action selection, not autonomous task
   planning or unrestricted robot control.
+- The official gripper mesh assets were evaluated for Gazebo integration. Because the available separate gripper URDF did not include a verified QArm end-effector mounting transform or calibrated gripper actuation model, the final simulation retained the validated four-DOF QArm body. Gripper mounting and grasp dynamics are identified as future work.
 
 ## Recommended Final Demonstration
 
