@@ -8,8 +8,7 @@ future joint angles with machine learning, and retargets those predictions to a
 simulated Quanser QArm.
 
 The Gazebo implementation also provides a constrained English-language command
-interface. A local language model chooses an approved high-level action; Python
-code—not the language model—converts that action into bounded joint targets and
+interface. A local language model chooses an approved high-level action. Python, not the language model, converts that action into bounded joint targets and
 sends a ROS 2 trajectory command.
 
 > **Safety and scope:** This is a simulation and visualization prototype. It is
@@ -18,7 +17,6 @@ sends a ROS 2 trajectory command.
 
 ## System Architecture
 
-```mermaid
 flowchart TD
     A[Human-motion videos] --> B[Pose2Sim joint-angle extraction]
     B --> C[Quality control and continuous segments]
@@ -36,7 +34,6 @@ flowchart TD
     M --> N[JointTrajectory controller]
     N --> O[Gazebo Quanser QArm]
     O --> P[/joint_states feedback]
-```
 
 The two replay paths have different purposes:
 
