@@ -24,10 +24,8 @@ flowchart TD
     D --> E[27-feature time windows]
     E --> F[Model comparison]
     F --> G[Ridge prediction CSV]
-
     G --> H[RViz replay]
     H --> I[/joint_states]
-
     J[English prompt] --> K[Local Qwen via Ollama]
     K --> L[Approved action label]
     L --> M[Safety-bounded joint target]
