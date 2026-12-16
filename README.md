@@ -1,4 +1,4 @@
-# Gazebo QArm Simulation and Language Command Interface
+<img width="624" height="563" alt="Screenshot 2026-12-16 at 2 45 58 AM" src="https://github.com/user-attachments/assets/456cb5e9-8d97-4bfc-8b4f-ac6d986d26c0" /># Gazebo QArm Simulation and Language Command Interface
 
 ## Purpose
 
@@ -290,4 +290,8 @@ For a clear replay video:
    complete.
 5. Place the replay next to the held-out human trial and label it as a
    qualitative retargeting demonstration.
+   
+<img width="624" height="563" alt="Screenshot 2026-12-16 at 2 45 58 AM" src="https://github.com/user-attachments/assets/1f56ab2f-383b-419b-8071-93b2853ef3d0" />
+Figure 1. 4D0F QArm model in Gazebo simulation environment. 
 
+Preliminary demo video using 4DOF QArm robot arm, Gazebo simulation model on Mac, and Qwen/Ollama machine learning model to convert English text into joint commands for QArm: https://youtu.be/gY3Gnn0r_Gs 
