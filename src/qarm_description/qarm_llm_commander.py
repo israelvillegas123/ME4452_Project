@@ -31,23 +31,25 @@ class QArmLLMCommander(Node):
         self.ollama_model = 'qwen3:4b-instruct'
         
         # Initial straight-up home posture position values
-        self.current_positions = [0.0, 0.0, 0.0, 0.0, 0.0]
-
-        # code for smooth interpolation 
-        self.target_positions = self.current_positions.copy()
+        # L-shaped home pose for the simple RViz arm.
+        self.home_positions = [0.0, -1.45, -1.45, 0.0, 0.0, 0.0]
+        self.current_positions = self.home_positions.copy()
+        self.target_positions = self.home_positions.copy()
 
         # max simulated speed for each commanded joint: 
         # four arm joints in rad/s, gripper in m/s
-        self.max_speeds = [1.0, 1.0, 1.0, 1.5, 0.04]
+        self.max_speeds = [1.0, 1.0, 1.0, 1.5, 0.04, 0.04]
         self.timer_period = 0.05
 
-        self.joint_names = ['joint1', 'joint2', 'joint3', 'joint4', 'left_gripper_joint']
+        self.joint_names = ['joint1', 'joint2', 'joint3', 'joint4', 'left_gripper_joint', 'right_gripper_joint']
         
         # Broadcast thread loop running at 10Hz to hold the position lock
         self.timer = self.create_timer(
             self.timer_period, 
             self.publish_joint_states
         )
+
+
 
     def advance_toward_target(self):
         """Move each command position toward its target at a bounded speed."""
@@ -71,8 +73,43 @@ class QArmLLMCommander(Node):
 
     # update target pose instead of teleoperating current pose
     def command_arm_with_ai(self, user_prompt):
-        self.get_logger().info(f"Sending prompt to local Qwen: '{user_prompt}'")
+        command = user_prompt.strip().lower().rstrip('.!')
 
+        # Deterministic commands: do not ask Qwen to invent arm angles.
+        if command in {'home', 'go home', 'go back home', 'return home', 'return to home'}:
+            self.target_positions = self.home_positions.copy()
+            self.get_logger().info(
+                f"Returning to L-shaped home pose: {self.target_positions}"
+            )
+            return
+
+        if command in {'open gripper', 'open the gripper'}:
+            self.target_positions[4] = 0.025
+            self.target_positions[5] = -0.025
+            self.get_logger().info("Opening gripper; preserving arm pose.")
+            return
+
+        if command in {'close gripper', 'close the gripper'}:
+            self.target_positions[4] = 0.0
+            self.target_positions[5] = 0.0
+            self.get_logger().info("Closing gripper; preserving arm pose.")
+            return
+
+        self.get_logger().info(f"Sending prompt to local Qwen: '{user_prompt}'")
+        previous_arm_target = self.target_positions[:4]
+        prompt_lower = user_prompt.lower()
+
+        all_joints_requested = (
+            'all joint' in prompt_lower
+            or 'entire arm' in prompt_lower
+            or 'whole arm' in prompt_lower
+        )
+
+        base_requested = any(word in prompt_lower for word in ['base', 'yaw', 'joint1'])
+        shoulder_requested = any(word in prompt_lower for word in ['shoulder', 'joint2'])
+        elbow_requested = any(word in prompt_lower for word in ['elbow', 'joint3'])
+        wrist_requested = any(word in prompt_lower for word in ['wrist', 'joint4'])
+        
         system_instruction = (
             "You are a safe kinematics command interpreter for a 4-axis Quanser "
             "QArm robotic arm. Convert the user's request into one target joint "
@@ -107,12 +144,31 @@ class QArmLLMCommander(Node):
             angles = QArmJointAngles.model_validate_json(result["response"])
 
             gripper_position = 0.025 if angles.gripper == "open" else 0.0
+
+            requested_arm_target = [
+                float(angles.joint1),
+                float(angles.joint2),
+                float(angles.joint3),
+                float(angles.joint4),
+            ]
+
+            # Preserve joints that the user did not explicitly request.
+            if not all_joints_requested:
+                if not base_requested:
+                    requested_arm_target[0] = previous_arm_target[0]
+                if not shoulder_requested:
+                    requested_arm_target[1] = previous_arm_target[1]
+                if not elbow_requested:
+                    requested_arm_target[2] = previous_arm_target[2]
+                if not wrist_requested:
+                    requested_arm_target[3] = previous_arm_target[3]
             self.target_positions = [
                 float(angles.joint1),
                 float(angles.joint2),
                 float(angles.joint3),
-                float(angles.joint4), 
-                gripper_position 
+                float(angles.joint4),
+                gripper_position,
+                -gripper_position,
             ]
 
             self.get_logger().info(
